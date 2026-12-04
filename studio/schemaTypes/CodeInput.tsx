@@ -1,27 +1,27 @@
-import {useState} from 'react'
-import {type TextInputProps} from 'sanity'
+import { useState } from "react";
+import { type TextInputProps } from "sanity";
 
 export function CodeInput(props: TextInputProps) {
-  const [feedback, setFeedback] = useState('')
+  const [feedback, setFeedback] = useState("");
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(props.value ?? '')
-      setFeedback('Copied!')
+      await navigator.clipboard.writeText(props.value ?? "");
+      setFeedback("Copied!");
     } catch {
-      setFeedback('Could not copy. Select and copy the snippet manually.')
+      setFeedback("Could not copy. Select and copy the snippet manually.");
     }
   }
 
   return (
-    <div style={{fontFamily: 'monospace', tabSize: 2}}>
+    <div style={{ fontFamily: "monospace", tabSize: 2 }}>
       {props.renderDefault({
         ...props,
         elementProps: {
           ...props.elementProps,
           onChange: (event) => {
-            setFeedback('')
-            props.elementProps.onChange(event)
+            setFeedback("");
+            props.elementProps.onChange(event);
           },
         },
       })}
@@ -30,5 +30,5 @@ export function CodeInput(props: TextInputProps) {
       </button>
       <span role="status"> {feedback}</span>
     </div>
-  )
+  );
 }

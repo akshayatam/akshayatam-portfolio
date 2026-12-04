@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # Personal Portfolio
@@ -41,20 +40,20 @@ The website includes:
 
 </div>
 
-| Technology | Purpose |
-| :--- | :--- |
-| TypeScript | Application development and type safety |
-| React | User interface |
-| TanStack Start | Full-stack application framework |
-| TanStack Router | File-based routing |
-| TanStack Query | Asynchronous state management |
-| Tailwind CSS | Styling and responsive layouts |
-| Radix UI | Accessible UI primitives |
-| Vite | Development and build tooling |
-| Nitro | Server runtime and deployment configuration |
-| Sanity | Headless content management |
-| Formspree | Contact form submissions |
-| Cloudflare Workers | Hosting and preview deployments |
+| Technology         | Purpose                                     |
+| :----------------- | :------------------------------------------ |
+| TypeScript         | Application development and type safety     |
+| React              | User interface                              |
+| TanStack Start     | Full-stack application framework            |
+| TanStack Router    | File-based routing                          |
+| TanStack Query     | Asynchronous state management               |
+| Tailwind CSS       | Styling and responsive layouts              |
+| Radix UI           | Accessible UI primitives                    |
+| Vite               | Development and build tooling               |
+| Nitro              | Server runtime and deployment configuration |
+| Sanity             | Headless content management                 |
+| Formspree          | Contact form submissions                    |
+| Cloudflare Workers | Hosting and preview deployments             |
 
 ## Getting Started
 
@@ -89,15 +88,15 @@ Open the local URL provided in the terminal.
 
 ## Available Commands
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Generate a production build |
-| `npm run build:dev` | Build in development mode |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format source files using Prettier |
-| `npx tsc --noEmit` | Run TypeScript validation |
+| Command             | Description                          |
+| :------------------ | :----------------------------------- |
+| `npm run dev`       | Start the local development server   |
+| `npm run build`     | Generate a production build          |
+| `npm run build:dev` | Build in development mode            |
+| `npm run preview`   | Preview the production build locally |
+| `npm run lint`      | Run ESLint                           |
+| `npm run format`    | Format source files using Prettier   |
+| `npx tsc --noEmit`  | Run TypeScript validation            |
 
 ## Project Structure
 
@@ -151,10 +150,10 @@ The website is hosted on Cloudflare Workers and connected to a custom domain.
 
 Deployments are triggered through the GitHub integration.
 
-| Environment | Branch | Deployment Command |
-| :--- | :--- | :--- |
-| Production | `main` | `npx wrangler deploy` |
-| Preview | Feature branches | `npx wrangler preview` |
+| Environment | Branch           | Deployment Command     |
+| :---------- | :--------------- | :--------------------- |
+| Production  | `main`           | `npx wrangler deploy`  |
+| Preview     | Feature branches | `npx wrangler preview` |
 
 Nitro generates the Cloudflare-compatible server bundle and Wrangler configuration during the build.
 
@@ -196,16 +195,16 @@ Changes are also verified against the hosted Cloudflare preview before merging.
 
 This repository follows Conventional Commits.
 
-| Prefix | Purpose |
-| :--- | :--- |
-| `feat` | New functionality |
-| `fix` | Bug fixes |
-| `refactor` | Internal code improvements |
-| `style` | Visual and styling changes |
-| `docs` | Documentation |
-| `chore` | Repository maintenance |
-| `ci` | Build and automation changes |
-| `perf` | Performance improvements |
+| Prefix     | Purpose                      |
+| :--------- | :--------------------------- |
+| `feat`     | New functionality            |
+| `fix`      | Bug fixes                    |
+| `refactor` | Internal code improvements   |
+| `style`    | Visual and styling changes   |
+| `docs`     | Documentation                |
+| `chore`    | Repository maintenance       |
+| `ci`       | Build and automation changes |
+| `perf`     | Performance improvements     |
 
 ## Roadmap
 
