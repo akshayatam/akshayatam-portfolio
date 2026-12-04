@@ -1,8 +1,31 @@
-node_modules
-dist
-.output
-.vinxi
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.output/
+.vinxi/
+.vite/
+.nitro/
+
+# Cloudflare
+.wrangler/
+
+# TanStack
+.tanstack/
+routeTree.gen.ts
+
+# Sanity Studio
+.sanity/
+
+# Package manager lockfiles
 pnpm-lock.yaml
 package-lock.json
 bun.lock
-routeTree.gen.ts
+bun.lockb
+
+# Test coverage
+coverage/
+
+# Lovable-generated project files
+.lovable/
