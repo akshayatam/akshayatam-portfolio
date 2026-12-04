@@ -20,6 +20,7 @@ import type {
   OpenSourceContribution as Contribution,
   Project,
 } from "@/content/types";
+import { formatDate } from "@/lib/format-date";
 import { Tag } from "./core";
 import { CodeBlock } from "./code-block";
 import { ContentThumbnail, LightboxImage } from "./media";
@@ -393,7 +394,3 @@ export function ExternalReferences({ items }: { items: ExternalReference[] }) {
     </section>
   );
 }
-export const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(
-    new Date(`${date}T12:00:00`),
-  );

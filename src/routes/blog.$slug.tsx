@@ -5,8 +5,8 @@ import {
   BlogCard,
   ContentHeader,
   ExternalReferences,
-  formatDate,
 } from "@/components/portfolio/content";
+import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getBlogPosts } from "@/content/blog";
 import { ContentThumbnail } from "@/components/portfolio/media";

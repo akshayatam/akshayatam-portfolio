@@ -1,11 +1,7 @@
 import { ArticleBody } from "@/components/portfolio/article-body";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import {
-  AdjacentNav,
-  ContentHeader,
-  ProjectCard,
-  formatDate,
-} from "@/components/portfolio/content";
+import { AdjacentNav, ContentHeader, ProjectCard } from "@/components/portfolio/content";
+import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getProjects } from "@/content/portfolio";
 export const Route = createFileRoute("/projects/$slug")({
