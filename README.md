@@ -182,6 +182,36 @@ flowchart TD
 
 The `main` branch is protected by repository rules requiring pull requests and successful Cloudflare build checks before merging.
 
+### Dependency Security
+
+The website and Sanity Studio maintain separate dependency manifests and lockfiles. Run security audits for both packages when updating dependencies:
+
+```bash
+npm audit
+npm --prefix studio audit
+npm --prefix studio audit --omit=dev
+```
+
+#### Studio Dependency Overrides
+
+The Studio uses temporary npm overrides to address vulnerabilities in transitive dependencies that upstream packages have not yet resolved.
+
+| Dependency  | Version   | Affected parent                          |
+| ----------- | --------- | ---------------------------------------- |
+| `js-yaml`   | `3.15.2`  | `@vercel/frameworks`                     |
+| `smol-toml` | `1.9.1`   | `@vercel/frameworks`                     |
+| `ws`        | `8.23.1`  | `@module-federation/dts-plugin`          |
+| `minimatch` | `11.0.10` | `@oclif/core@4.14.0`                     |
+| `tar`       | `8.1.2`   | All Studio consumers, including `skills` |
+
+The `minimatch` and `tar` overrides cross major-version boundaries. Basic CLI and archive extraction compatibility checks were performed alongside linting, TypeScript checks and production builds.
+
+A global override was required for `tar` because a parent-scoped override failed to replace the vulnerable nested installation.
+
+Review these overrides when upgrading Sanity or its CLI dependencies. Remove them when upstream packages adopt compatible, patched versions.
+
+Avoid running `npm audit fix --force` without reviewing the proposed dependency changes. Even non-forced audit fixes may downgrade previously patched packages.
+
 ### Pre-merge Validation
 
 ```bash
