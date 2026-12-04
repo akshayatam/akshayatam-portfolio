@@ -1,29 +1,234 @@
-# Welcome to your Lovable project
 
-This project was built with [Lovable](https://lovable.dev).
+<div align="center">
 
-## Build with Lovable
+# Personal Portfolio
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+**My personal corner of the internet.**
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+A collection of my work, projects, technical writing, and things I'm learning along the way.
 
-## Development
+[![Website](https://img.shields.io/badge/Website-Live-2ea44f?style=flat-square)](https://akshayatam.com)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Deployed_on-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![GitHub last commit](https://img.shields.io/github/last-commit/akshayatam/akshayatam-portfolio?style=flat-square)
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+<br />
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+[Visit Website](https://akshayatam.dev) · [Report an Issue](https://github.com/akshayatam/akshayatam-portfolio/issues)
+
+</div>
+
+---
+
+## Overview
+
+My personal website serves as a portfolio and a space to document my work, technical experiments, and interests in software engineering and artificial intelligence.
+
+The website includes:
+
+- **About** — My background, interests, and approach to engineering.
+- **Projects** — Personal projects, experiments, and open-source contributions.
+- **Blog** — Technical articles and engineering notes.
+- **Journal** — Personal reflections and observations.
+- **Tech Stack** — Languages, frameworks, and tools I work with.
+- **Contact** — Direct communication through an integrated contact form.
+
+## Tech Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=ts,react,vite,tailwind,nodejs,npm,cloudflare,git,github" alt="Technology stack" />
+
+</div>
+
+| Technology | Purpose |
+| :--- | :--- |
+| TypeScript | Application development and type safety |
+| React | User interface |
+| TanStack Start | Full-stack application framework |
+| TanStack Router | File-based routing |
+| TanStack Query | Asynchronous state management |
+| Tailwind CSS | Styling and responsive layouts |
+| Radix UI | Accessible UI primitives |
+| Vite | Development and build tooling |
+| Nitro | Server runtime and deployment configuration |
+| Sanity | Headless content management |
+| Formspree | Contact form submissions |
+| Cloudflare Workers | Hosting and preview deployments |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/akshayatam/akshayatam-portfolio.git
+cd akshayatam-portfolio
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-## Built with
+Open the local URL provided in the terminal.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Available Commands
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Generate a production build |
+| `npm run build:dev` | Build in development mode |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format source files using Prettier |
+| `npx tsc --noEmit` | Run TypeScript validation |
+
+## Project Structure
+
+```text
+.
+├── public/                 # Static assets and resume
+├── src/
+│   ├── assets/             # Images and application assets
+│   ├── components/
+│   │   ├── portfolio/      # Portfolio-specific components
+│   │   └── ui/             # Reusable UI components
+│   ├── content/            # Content definitions and CMS integration
+│   ├── lib/                # Shared utilities
+│   ├── routes/             # File-based application routes
+│   └── styles.css          # Global styles and design tokens
+├── studio/                 # Sanity CMS Studio
+├── nitro.config.ts         # Cloudflare deployment configuration
+├── vite.config.ts          # Build configuration
+├── tsconfig.json           # TypeScript configuration
+└── package.json            # Dependencies and scripts
+```
+
+## Content Management
+
+The website uses Sanity as a headless CMS. The Sanity Studio and content schemas are maintained in the `studio/` directory.
+
+To start the Studio locally:
+
+```bash
+cd studio
+npm ci
+npm run dev
+```
+
+Refer to the Studio configuration for project-specific settings.
+
+## Contact Form
+
+The contact form uses Formspree to deliver messages directly to my email inbox.
+
+The implementation includes:
+
+- Client-side field validation.
+- Asynchronous form submissions.
+- Loading, success, and error states.
+- Direct email links as a fallback.
+
+## Deployment
+
+The website is hosted on Cloudflare Workers and connected to a custom domain.
+
+Deployments are triggered through the GitHub integration.
+
+| Environment | Branch | Deployment Command |
+| :--- | :--- | :--- |
+| Production | `main` | `npx wrangler deploy` |
+| Preview | Feature branches | `npx wrangler preview` |
+
+Nitro generates the Cloudflare-compatible server bundle and Wrangler configuration during the build.
+
+To generate a Cloudflare-compatible build locally:
+
+```bash
+NITRO_PRESET=cloudflare-module npm run build
+```
+
+## Development Workflow
+
+All changes are developed on independent branches and submitted through pull requests.
+
+```mermaid
+flowchart TD
+    A[Create feature branch] --> B[Implement changes]
+    B --> C[Validate locally]
+    C --> D[Open pull request]
+    D --> E[Cloudflare preview deployment]
+    E --> F{Checks passed?}
+    F -->|No| B
+    F -->|Yes| G[Test hosted preview]
+    G --> H[Squash and merge]
+    H --> I[Production deployment]
+```
+
+The `main` branch is protected by repository rules requiring pull requests and successful Cloudflare build checks before merging.
+
+### Pre-merge Validation
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+Changes are also verified against the hosted Cloudflare preview before merging.
+
+### Commit Conventions
+
+This repository follows Conventional Commits.
+
+| Prefix | Purpose |
+| :--- | :--- |
+| `feat` | New functionality |
+| `fix` | Bug fixes |
+| `refactor` | Internal code improvements |
+| `style` | Visual and styling changes |
+| `docs` | Documentation |
+| `chore` | Repository maintenance |
+| `ci` | Build and automation changes |
+| `perf` | Performance improvements |
+
+## Roadmap
+
+- [x] Portfolio website
+- [x] Sanity CMS integration
+- [x] Downloadable resume
+- [x] Contact form integration
+- [x] Cloudflare preview deployments
+- [x] Protected production branch
+- [ ] Dependency and security audit
+- [ ] Remove redundant generated code
+- [ ] Automated quality checks
+- [ ] Typography and design refinements
+- [ ] Performance and accessibility improvements
+
+## Ownership
+
+The source code is maintained by Akshay Atam. Personal photographs, written content, and other original assets remain the property of their respective owners.
+
+---
+
+<div align="center">
+
+Built and maintained by <a href="https://github.com/akshayatam">Akshay Atam</a>.
+
+</div>
