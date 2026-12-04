@@ -16,22 +16,34 @@ function Contact(){
   const [state,setState]=useState<"idle"|"loading"|"success"|"error">("idle");
   const [errors,setErrors]=useState<Errors>({});
 
-  const submit=(e:FormEvent<HTMLFormElement>)=>{
+function Contact() {
+  const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errors, setErrors] = useState<Errors>({});
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data=new FormData(e.currentTarget);
-    const name=String(data.get("name")??"").trim(),email=String(data.get("email")??"").trim(),subject=String(data.get("subject")??"").trim(),message=String(data.get("message")??"").trim();
-    const next:Errors={};
-    if(!name)next.name="Please enter your name.";
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))next.email="Please enter a valid email address.";
-    if(!subject)next.subject="Please add a subject.";
-    if(message.length<10)next.message="Please write at least a short message (10 characters).";
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim(),
+      email = String(data.get("email") ?? "").trim(),
+      subject = String(data.get("subject") ?? "").trim(),
+      message = String(data.get("message") ?? "").trim();
+    const next: Errors = {};
+    if (!name) next.name = "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      next.email = "Please enter a valid email address.";
+    if (!subject) next.subject = "Please add a subject.";
+    if (message.length < 10)
+      next.message = "Please write at least a short message (10 characters).";
     setErrors(next);
-    if(Object.keys(next).length){setState("idle");return}
+    if (Object.keys(next).length) {
+      setState("idle");
+      return;
+    }
     setState("loading");
-    try{
-      window.location.href=`mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\nFrom ${name} (${email})`)}`;
+    try {
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\nFrom ${name} (${email})`)}`;
       setState("success");
-    }catch{
+    } catch {
       setState("error");
     }
   };
