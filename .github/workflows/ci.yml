@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Website quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".node-version"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Setup npm
+        run: npm install --global npm@11.21.3
+
+      - name: Verify runtime versions
+        run: |
+          node --version
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Check linting
+        run: npm run lint -- --max-warnings 0
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Build website
+        run: npm run build
+        env:
+          NITRO_PRESET: cloudflare-module
+
+  studio:
+    name: Studio quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: studio
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".node-version"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - name: Setup npm
+        run: npm install --global npm@11.21.3
+
+      - name: Verify runtime versions
+        run: |
+          node --version
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate dependency tree
+        run: npm ls --all > /dev/null
+
+      - name: Check linting
+        run: npm exec --no -- eslint . --max-warnings 0
+
+      - name: Check TypeScript
+        run: npm exec --no -- tsc --noEmit
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Build Studio
+        run: npm run build -- --yes
