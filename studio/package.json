@@ -35,6 +35,9 @@
     },
     "@module-federation/dts-plugin": {
       "ws": "8.23.1"
+    },
+    "@oclif/core@4.14.0": {
+      "minimatch": "11.0.10"
     }
   }
 }
