@@ -244,6 +244,19 @@ and the npm version declared in `package.json`.
 Security audits fail CI when high or critical vulnerabilities
 are detected.
 
+### Build Configuration
+
+The website uses Vite with explicitly configured plugins for
+TanStack Start, React, Tailwind CSS and Nitro.
+
+Vite handles TypeScript path resolution and Lightning CSS
+handles CSS transformation.
+
+TanStack Start provides server-side rendering, while Nitro
+generates the Cloudflare Workers deployment bundle.
+
+The project uses npm exclusively for dependency management.
+
 ### Deployment
 
 GitHub Actions performs validation only. Cloudflare Workers
