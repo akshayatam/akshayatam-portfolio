@@ -21,11 +21,6 @@ routeTree.gen.ts
 # Package manager lockfiles
 pnpm-lock.yaml
 package-lock.json
-bun.lock
-bun.lockb
 
 # Test coverage
 coverage/
-
-# Lovable-generated project files
-.lovable/

@@ -61,8 +61,7 @@ function Privacy() {
           metadata to deliver their services, maintain security, and prevent abuse.
         </p>
         <p>
-          Error-reporting functionality may also process diagnostic information when enabled in
-          supported environments.
+          Technical errors may be logged to help diagnose problems and maintain website reliability.
         </p>
 
         <h2>Third-party services</h2>
