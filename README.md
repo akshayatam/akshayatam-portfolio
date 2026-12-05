@@ -257,6 +257,16 @@ generates the Cloudflare Workers deployment bundle.
 
 The project uses npm exclusively for dependency management.
 
+### Dependency Management
+
+The website maintains a minimal set of dependencies based on application requirements.
+
+- UI primitives are retained only when used by the application.
+- Build tools and CSS processors are classified as development dependencies.
+- Framework-managed dependencies are not declared separately unless required directly.
+- Dependency changes are validated through clean installations, formatting, linting, type checking, security audits and production builds.
+- Dependency upgrades and security remediation are reviewed separately from unrelated application changes.
+
 ### Deployment
 
 GitHub Actions performs validation only. Cloudflare Workers
