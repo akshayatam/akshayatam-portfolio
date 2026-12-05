@@ -221,6 +221,37 @@ npm run build
 
 Changes are also verified against the hosted Cloudflare preview before merging.
 
+## Continuous Integration
+
+GitHub Actions runs automated quality checks on pull requests
+and pushes to `main`.
+
+The CI workflow contains two independent jobs:
+
+| Check                         | Website | Studio          |
+| ----------------------------- | ------- | --------------- |
+| Clean dependency installation | Yes     | Yes             |
+| Formatting                    | Yes     | Covered by root |
+| ESLint                        | Yes     | Yes             |
+| TypeScript                    | Yes     | Yes             |
+| Dependency tree validation    | No      | Yes             |
+| Security audit                | Yes     | Yes             |
+| Production build              | Yes     | Yes             |
+
+Both jobs use the Node.js version specified in `.node-version`
+and the npm version declared in `package.json`.
+
+Security audits fail CI when high or critical vulnerabilities
+are detected.
+
+### Deployment
+
+GitHub Actions performs validation only. Cloudflare Workers
+handles website deployments and pull request previews.
+
+All three status checks must pass before a pull request can
+be merged into `main`.
+
 ### Commit Conventions
 
 This repository follows Conventional Commits.
