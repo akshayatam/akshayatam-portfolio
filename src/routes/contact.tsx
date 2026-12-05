@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type SubmitEvent } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -121,7 +121,12 @@ function Contact() {
             I can.
           </p>
         </aside>
-        <form onSubmit={submit} noValidate className="space-y-5" aria-describedby="form-status">
+        <form
+          onSubmit={submit}
+          noValidate
+          className="space-y-5"
+          aria-describedby="form-privacy form-status"
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Name" name="name" error={errors.name} />
             <Field label="Email" name="email" type="email" error={errors.email} />
@@ -144,6 +149,13 @@ function Contact() {
               </p>
             )}
           </div>
+          <p id="form-privacy" className="text-xs leading-5 text-muted-foreground">
+            Your information is processed by Formspree and used to respond to your message. See the{" "}
+            <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">
+              privacy notice
+            </Link>{" "}
+            for more information.
+          </p>
           <div className="flex flex-wrap items-center gap-4">
             <Button type="submit" disabled={state === "loading"}>
               {state === "loading" ? "Sending…" : "Send message"}
