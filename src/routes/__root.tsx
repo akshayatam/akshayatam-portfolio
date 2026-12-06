@@ -68,8 +68,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: site.name },
       { name: "twitter:description", content: site.intro },
-      { name: "theme-color", content: "#f7f3ea", media: "(prefers-color-scheme: light)" },
-      { name: "theme-color", content: "#22201d", media: "(prefers-color-scheme: dark)" },
+      { name: "theme-color", content: "#fafafa", media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: "#181818", media: "(prefers-color-scheme: dark)" },
     ],
     links: [
       {
@@ -95,7 +95,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <ThemeScript />
