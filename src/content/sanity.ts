@@ -13,8 +13,19 @@ export async function fetchPublished<T>(query: string): Promise<T[] | undefined>
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) throw new Error(`Sanity returned HTTP ${response.status}`);
-    const payload: { result: T[] } = await response.json();
-    return payload.result;
+    const payload: unknown = await response.json();
+
+    if (
+      typeof payload !== "object" ||
+      payload === null ||
+      !("result" in payload) ||
+      !Array.isArray(payload.result)
+    ) {
+      throw new Error("Invalid Sanity response structure");
+    }
+
+    // Content types correspond to the caller's GROQ projection.
+    return payload.result as T[];
   } catch (error) {
     console.warn("Could not load published Sanity content", error);
     return undefined;

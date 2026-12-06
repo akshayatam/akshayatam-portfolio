@@ -69,7 +69,12 @@ export function CodeBlock({
         <span>{language}</span>
         <button
           type="button"
-          onClick={copy}
+          onClick={() => {
+            copy().catch((error: unknown) => {
+              console.error("Could not copy code:", error);
+              setCopied(false);
+            });
+          }}
           aria-label={copied ? "Code copied to clipboard" : "Copy code"}
         >
           {copied ? <Check /> : <Copy />}

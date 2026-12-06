@@ -45,7 +45,11 @@ function Blog() {
     total = Math.max(1, Math.ceil(filtered.length / size)),
     page = Math.min(s["page"], total),
     items = filtered.slice((page - 1) * size, page * size),
-    update = (x: Partial<Search>) => navigate({ search: (p) => ({ ...p, ...x }) });
+    update = (x: Partial<Search>): void => {
+      navigate({ search: (p) => ({ ...p, ...x }) }).catch((error: unknown) => {
+        console.error("Archive navigation failed:", error);
+      });
+    };
   return (
     <div className="site-container pb-20">
       <PageIntro
