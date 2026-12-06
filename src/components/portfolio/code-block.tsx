@@ -53,7 +53,7 @@ export function CodeBlock({
         ? hljs.highlight(code, { language }).value
         : hljs.highlightAuto(code).value;
     } catch {
-      return code;
+      return null;
     }
   }, [code, language]);
   const copy = async () => {
@@ -82,7 +82,7 @@ export function CodeBlock({
         </button>
       </div>
       <pre>
-        <code dangerouslySetInnerHTML={{ __html: html }} />
+        {html === null ? <code>{code}</code> : <code dangerouslySetInnerHTML={{ __html: html }} />}
       </pre>
     </div>
   );
