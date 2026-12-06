@@ -275,6 +275,38 @@ handles website deployments and pull request previews.
 All three status checks must pass before a pull request can
 be merged into `main`.
 
+### Code Quality
+
+The website uses ESLint 10 for static analysis, TypeScript for compiler-level type checking, and Prettier for consistent formatting. These tools run independently to avoid redundant formatting checks during linting.
+
+```bash
+npm run lint          # Run ESLint
+npm run lint:fix      # Apply available ESLint fixes
+npm run format        # Format files with Prettier
+npm run format:check  # Verify formatting
+npm run typecheck     # Run TypeScript validation
+```
+
+#### Linting conventions
+
+- Type-aware linting uses TypeScript ESLint's project service.
+- Unused imports, variables and parameters are reported as errors.
+- Intentionally unused variables and parameters may be prefixed with `_`.
+- Asynchronous operations must be awaited or have their promises explicitly handled.
+- React Hooks recommended rules remain enabled.
+- Fast Refresh export checks are disabled only for TanStack route modules to accommodate file-based routing.
+- Generated files and Sanity Studio are excluded from website linting.
+
+#### Content validation
+
+Sanity API responses are checked for a valid response envelope before being returned to content loaders. Individual content objects rely on the corresponding GROQ projections and TypeScript definitions; full runtime schema validation is not currently implemented.
+
+#### Editor integration
+
+Zed workspace settings configure Prettier as the formatter with format on save enabled. ESLint diagnostics remain separate from automatic formatting.
+
+GitHub Actions independently verifies formatting, linting, TypeScript, dependency security and the Cloudflare production build.
+
 ### Commit Conventions
 
 This repository follows Conventional Commits.

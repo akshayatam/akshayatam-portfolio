@@ -122,7 +122,12 @@ function Contact() {
           </p>
         </aside>
         <form
-          onSubmit={submit}
+          onSubmit={(event) => {
+            submit(event).catch((error: unknown) => {
+              console.error("Contact form submission failed:", error);
+              setState("error");
+            });
+          }}
           noValidate
           className="space-y-5"
           aria-describedby="form-privacy form-status"

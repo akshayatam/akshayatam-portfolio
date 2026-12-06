@@ -35,7 +35,12 @@ export function CopyEmailButton() {
     <div className="flex flex-wrap items-center gap-3">
       <Button
         variant="outline"
-        onClick={copy}
+        onClick={() => {
+          copy().catch((error: unknown) => {
+            console.error("Could not copy email:", error);
+            setState("failed");
+          });
+        }}
         className={state === "copied" ? "copy-success" : undefined}
       >
         {state === "copied" ? <Check /> : <Clipboard />}

@@ -53,7 +53,7 @@ export function CodeBlock({
         ? hljs.highlight(code, { language }).value
         : hljs.highlightAuto(code).value;
     } catch {
-      return code;
+      return null;
     }
   }, [code, language]);
   const copy = async () => {
@@ -69,7 +69,12 @@ export function CodeBlock({
         <span>{language}</span>
         <button
           type="button"
-          onClick={copy}
+          onClick={() => {
+            copy().catch((error: unknown) => {
+              console.error("Could not copy code:", error);
+              setCopied(false);
+            });
+          }}
           aria-label={copied ? "Code copied to clipboard" : "Copy code"}
         >
           {copied ? <Check /> : <Copy />}
@@ -77,7 +82,7 @@ export function CodeBlock({
         </button>
       </div>
       <pre>
-        <code dangerouslySetInnerHTML={{ __html: html }} />
+        {html === null ? <code>{code}</code> : <code dangerouslySetInnerHTML={{ __html: html }} />}
       </pre>
     </div>
   );
