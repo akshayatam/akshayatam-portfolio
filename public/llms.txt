@@ -1,0 +1,27 @@
+# Akshay Atam
+
+> Personal website of Akshay Atam, a Software and AI Engineer based in the New York metropolitan area.
+
+The website documents my software projects, technical writing, professional experience, open-source contributions, and personal interests. My engineering work focuses on machine learning systems, evaluation, retrieval infrastructure, data engineering, and local-first developer tools.
+
+## Portfolio
+
+- [Home](https://akshayatam.dev/): Introduction, current interests, selected projects, and recent writing.
+- [Projects](https://akshayatam.dev/projects): Software engineering and machine learning projects.
+- [About](https://akshayatam.dev/about): Professional experience, education, and open-source contributions.
+- [Tech Stack](https://akshayatam.dev/tech-stack): Programming languages, frameworks, libraries, and infrastructure.
+
+## Writing
+
+- [Blog](https://akshayatam.dev/blog): Technical articles on software engineering, artificial intelligence, machine learning, and system design.
+- [Journal](https://akshayatam.dev/journal): Personal notes, experiments, observations, and photography.
+
+## Professional Information
+
+- [Resume](https://akshayatam.dev/resume.pdf): Professional experience, education, and technical skills.
+- [GitHub](https://github.com/akshayatam): Software repositories and open-source contributions.
+- [Contact](https://akshayatam.dev/contact): Professional inquiries and collaboration.
+
+## Optional
+
+- [Privacy Notice](https://akshayatam.dev/privacy): Information about data collection and external services.
