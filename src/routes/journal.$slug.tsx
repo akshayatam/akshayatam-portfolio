@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ContentHeader, RichContent } from "@/components/portfolio/content";
+import { ContentHeader } from "@/components/portfolio/content";
+import { RichContent } from "@/components/portfolio/rich-content";
 import { formatDate } from "@/lib/format-date";
 import { BackLink } from "@/components/portfolio/core";
 import { getJournalEntries } from "@/content/portfolio";
