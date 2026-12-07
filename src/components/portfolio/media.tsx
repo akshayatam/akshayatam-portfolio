@@ -6,7 +6,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import type { ReactNode } from "react";
-import profileImage from "@/assets/profile-akshay-atam.png";
+import profile320 from "@/assets/profile-akshay-atam-320.webp";
+import profile640 from "@/assets/profile-akshay-atam-640.webp";
+import profile960 from "@/assets/profile-akshay-atam-960.webp";
 import { cn } from "@/lib/utils";
 
 export function ProfileImage({
@@ -18,12 +20,19 @@ export function ProfileImage({
 }) {
   return (
     <img
-      src={profileImage}
+      src={profile640}
+      srcSet={`${profile320} 320w, ${profile640} 640w, ${profile960} 960w`}
+      sizes={
+        priority
+          ? "(max-width: 767px) 256px, 320px"
+          : "(max-width: 767px) calc(100vw - 32px), 320px"
+      }
       alt="Portrait of Akshay Atam"
-      width={1024}
-      height={1024}
+      width={960}
+      height={960}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
       className={cn("profile-image", className)}
     />
   );
