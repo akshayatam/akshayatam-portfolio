@@ -84,6 +84,10 @@ function Privacy() {
           </li>
         </ul>
         <p>
+          This website uses locally hosted fonts. Font files are served as part of the website
+          rather than requested from external font providers.
+        </p>
+        <p>
           Each provider handles information according to its applicable privacy practices and
           service agreements.
         </p>

@@ -51,6 +51,12 @@ Technology logos and syntax highlighting may use their own colors. These are fun
 
 ## 3. Typography
 
+Both typefaces are self-hosted using WOFF2 assets in
+`src/assets/fonts/`. Manrope is delivered as a variable font,
+while IBM Plex Mono uses its regular 400 weight.
+
+Font license notices are retained alongside the assets.
+
 ### Typefaces
 
 - **Manrope:** Headings, body text, navigation, forms and interface controls.
