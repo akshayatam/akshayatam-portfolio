@@ -79,9 +79,6 @@ function Privacy() {
             <a href="https://www.sanity.io/legal/privacy">Sanity</a> for content management and
             delivery.
           </li>
-          <li>
-            <a href="https://policies.google.com/privacy">Google Fonts</a> for website typography.
-          </li>
         </ul>
         <p>
           This website uses locally hosted fonts. Font files are served as part of the website

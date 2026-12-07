@@ -66,7 +66,7 @@ function Blog() {
       />
       <div className="pt-5">
         {items.map((p) => (
-          <BlogCard key={p.slug} post={p} />
+          <BlogCard key={p.slug} post={p} headingLevel={2} />
         ))}
       </div>
       {!items.length && <EmptyState />}
