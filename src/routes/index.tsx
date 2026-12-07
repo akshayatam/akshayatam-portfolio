@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BlogCard, JournalItem, ProjectCard } from "@/components/portfolio/content";
 import { SectionHeading, SocialLinks } from "@/components/portfolio/core";
@@ -41,23 +40,23 @@ function Home() {
     <div className="site-container">
       <section className="home-hero">
         <div>
-          <p className="eyebrow">Software & AI Engineer · New York</p>
-          <h1 className="max-w-4xl font-display text-5xl font-medium leading-[.98] sm:text-7xl lg:text-8xl">
-            Making complex things <em className="font-normal text-accent-mark">simple.</em>
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
+          <p className="body-small mb-4 text-muted-foreground">
+            Software &amp; AI Engineer, New York
+          </p>
+          <h1 className="heading-hero">Making complex things simple</h1>
+          <p className="body-lead mt-6 max-w-2xl text-muted-foreground">
             I build software and AI systems that simplify complex problems, automate everyday
             challenges, and turn interesting ideas into practical, reliable solutions.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button size="lg" asChild>
               <Link to="/projects" search={{ page: 1, q: "", tag: "" }}>
-                View Projects
-                <ArrowRight />
+                View projects
               </Link>
             </Button>
+
             <Button size="lg" variant="outline" asChild>
-              <Link to="/about">About Me</Link>
+              <Link to="/about">About me</Link>
             </Button>
           </div>
           <div className="mt-8">
@@ -66,21 +65,21 @@ function Home() {
         </div>
         <aside className="home-profile">
           <ProfileImage priority />
-          <div className="border-l border-border pl-5 text-sm text-muted-foreground">
-            <p className="font-mono text-xs text-accent-mark">CURRENT FOCUS</p>
-            <p className="mt-3 leading-7">
-              AI engineering &amp; evaluation
-              <br />
-              Retrieval systems &amp; knowledge tools
-              <br />
-              Open source &amp; developer tooling
-            </p>
+
+          <div className="body-small">
+            <h2 className="mb-3 font-semibold">Current focus</h2>
+
+            <ul className="space-y-2 text-muted-foreground">
+              <li>AI engineering &amp; evaluation</li>
+              <li>Retrieval systems &amp; knowledge tools</li>
+              <li>Open source &amp; developer tooling</li>
+            </ul>
           </div>
         </aside>
       </section>
       <section className="py-16">
         <SectionHeading title="Selected work" link="/projects" label="View all projects" />
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2">
           {projects
             .filter((p) => p.featured)
             .map((p, i) => (

@@ -56,26 +56,23 @@ export function ProjectCard({
           />
         </Link>
       )}
-      <div className="py-5">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+      <div className="py-4">
+        <div className="text-caption flex flex-wrap items-center justify-between gap-2 text-muted-foreground">
           <span>{new Date(project.date).getFullYear()}</span>
           <span>{project.status}</span>
         </div>
-        <h3 className="mt-3 font-display text-xl font-semibold">
-          <Link
-            to="/projects/$slug"
-            params={{ slug: project.slug }}
-            className="hover:text-accent-mark"
-          >
+
+        <h3 className="title-item mt-3">
+          <Link to="/projects/$slug" params={{ slug: project.slug }} className="hover:underline">
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.description}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
+
+        <p className="body-small mt-2 text-muted-foreground">{project.description}</p>
+
+        {project.tags.length > 0 && (
+          <p className="body-small mt-3 text-muted-foreground">{project.tags.join(", ")}</p>
+        )}
       </div>
     </article>
   );
@@ -86,28 +83,28 @@ export function BlogCard({ post }: { post: BlogPost }) {
       <Link
         to="/blog/$slug"
         params={{ slug: post.slug }}
-        className="group grid min-w-0 gap-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start"
+        className="group grid min-w-0 gap-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-start"
       >
         <ContentThumbnail
           src={post.coverImage}
           alt={post.coverImageAlt}
-          className="aspect-[14/9] overflow-hidden sm:row-span-2"
+          className="aspect-[14/9] overflow-hidden"
         />
+
         <div className="min-w-0">
-          <div className="mb-2 text-xs text-muted-foreground">{formatDate(post.publishedAt)}</div>
-          <h3 className="font-display text-xl font-semibold group-hover:text-accent-mark">
-            {post.title}
-          </h3>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{post.excerpt}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {post.tags.map((t) => (
-              <Tag key={t}>{t}</Tag>
-            ))}
+          <div className="text-caption mb-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
+            <span>{formatDate(post.publishedAt)}</span>
+            <span>{post.readingTime} min read</span>
           </div>
+
+          <h3 className="title-item group-hover:underline">{post.title}</h3>
+
+          <p className="body-small mt-2 text-muted-foreground">{post.excerpt}</p>
+
+          {post.tags.length > 0 && (
+            <p className="body-small mt-3 text-muted-foreground">{post.tags.join(", ")}</p>
+          )}
         </div>
-        <span className="text-xs text-muted-foreground sm:text-right">
-          {post.readingTime} min read
-        </span>
       </Link>
     </article>
   );
@@ -116,22 +113,18 @@ export function JournalItem({ entry }: { entry: JournalEntry }) {
   const body = entry.content.find((b) => b.type === "paragraph");
   const text = (
     <div>
-      <div className="mb-3 flex items-center gap-2">
+      <div className="mb-2 flex items-center gap-2">
         <Tag>{entry.type}</Tag>
         {entry.externalPlatform === "Instagram" && (
           <Instagram className="size-4 text-muted-foreground" />
         )}
       </div>
-      {entry.title && <h2 className="font-display text-xl font-semibold">{entry.title}</h2>}
+      {entry.title && <h2 className="title-item">{entry.title}</h2>}
       {body?.type === "paragraph" && (
-        <p className="mt-2 leading-7 text-muted-foreground">{body.text}</p>
+        <p className="body-default mt-2 text-muted-foreground">{body.text}</p>
       )}
-      {entry.tags && (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {entry.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
+      {entry.tags && entry.tags.length > 0 && (
+        <p className="body-small mt-3 text-muted-foreground">{entry.tags.join(", ")}</p>
       )}
       {entry.externalUrl && (
         <a

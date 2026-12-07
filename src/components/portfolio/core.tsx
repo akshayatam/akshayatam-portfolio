@@ -300,12 +300,13 @@ export function Tag({
   onClick?: () => void;
 }) {
   const cls = cn("tag", active && "tag-active");
+
   return onClick ? (
-    <button type="button" onClick={onClick} className={cls}>
+    <button type="button" onClick={onClick} aria-pressed={Boolean(active)} className={cls}>
       {children}
     </button>
   ) : (
-    <span className={cls}>{children}</span>
+    <span className="body-small text-muted-foreground">{children}</span>
   );
 }
 
@@ -348,16 +349,20 @@ export function ArchiveTools({
   return (
     <div className="archive-tools">
       <SearchInput value={search} onChange={onSearch} placeholder="Search entries" />
-      <div className="flex flex-wrap gap-2" aria-label="Filters">
-        <Tag active={!activeTag} onClick={() => onTag("")}>
-          All
-        </Tag>
-        {tags.map((tag) => (
-          <Tag key={tag} active={activeTag === tag} onClick={() => onTag(tag)}>
-            {tag}
+
+      {(tags.length > 0 || activeTag) && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filters">
+          <Tag active={!activeTag} onClick={() => onTag("")}>
+            All
           </Tag>
-        ))}
-      </div>
+
+          {tags.map((tag) => (
+            <Tag key={tag} active={activeTag === tag} onClick={() => onTag(tag)}>
+              {tag}
+            </Tag>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
