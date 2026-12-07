@@ -3,13 +3,16 @@ import { ContentHeader } from "@/components/portfolio/content";
 import { RichContent } from "@/components/portfolio/rich-content";
 import { formatDate } from "@/lib/format-date";
 import { BackLink } from "@/components/portfolio/core";
-import { getJournalEntries } from "@/content/portfolio";
+import { getJournalEntry } from "@/content/portfolio";
 import { LightboxImage } from "@/components/portfolio/media";
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {
-    const journalEntries = await getJournalEntries();
-    const item = journalEntries.find((p) => p.slug === params.slug);
+    const item = await getJournalEntry({
+      data: params.slug,
+    });
+
     if (!item) throw notFound();
+
     return { item };
   },
   head: ({ loaderData, params }) =>

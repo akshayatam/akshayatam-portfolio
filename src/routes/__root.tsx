@@ -3,7 +3,6 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -112,12 +111,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const locationKey = useRouterState({ select: (state) => state.location.href });
 
   return (
     <QueryClientProvider client={queryClient}>
       <Navbar />
-      <main key={locationKey} className="min-h-[calc(100vh-64px-200px)]">
+      <main className="min-h-[calc(100vh-64px-200px)]">
         <Outlet />
       </main>
       <Footer />

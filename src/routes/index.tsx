@@ -2,16 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { BlogCard, JournalItem, ProjectCard } from "@/components/portfolio/content";
 import { SectionHeading, SocialLinks } from "@/components/portfolio/core";
-import { getBlogPosts } from "@/content/blog";
-import { getJournalEntries, getProjects } from "@/content/portfolio";
+import { getLatestBlogPosts } from "@/content/blog";
+import { getFeaturedProjects, getLatestJournalEntries } from "@/content/portfolio";
 import { ProfileImage } from "@/components/portfolio/media";
 export const Route = createFileRoute("/")({
   loader: async () => {
     const [blogPosts, projects, journalEntries] = await Promise.all([
-      getBlogPosts(),
-      getProjects(),
-      getJournalEntries(),
+      getLatestBlogPosts(),
+      getFeaturedProjects(),
+      getLatestJournalEntries(),
     ]);
+
     return { blogPosts, projects, journalEntries };
   },
   head: () => ({
@@ -80,11 +81,9 @@ function Home() {
       <section className="py-16">
         <SectionHeading title="Selected work" link="/projects" label="View all projects" />
         <div className="grid gap-8 sm:grid-cols-2">
-          {projects
-            .filter((p) => p.featured)
-            .map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
         </div>
       </section>
       <section className="grid border-y border-border py-14 md:grid-cols-[1fr_2fr]">
@@ -117,13 +116,13 @@ function Home() {
       </section>
       <section className="py-16">
         <SectionHeading title="Latest journal entries" link="/journal" label="View journal" />
-        {journalEntries.slice(0, 3).map((e, i) => (
+        {journalEntries.map((e, i) => (
           <JournalItem key={e.slug ?? i} entry={e} />
         ))}
       </section>
       <section className="border-t border-border py-16">
         <SectionHeading title="Latest writing" link="/blog" label="View all posts" />
-        {blogPosts.slice(0, 3).map((p) => (
+        {blogPosts.map((p) => (
           <BlogCard key={p.slug} post={p} />
         ))}
       </section>

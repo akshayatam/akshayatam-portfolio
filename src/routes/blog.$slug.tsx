@@ -8,13 +8,17 @@ import {
 } from "@/components/portfolio/content";
 import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
-import { getBlogPosts } from "@/content/blog";
+import { getBlogPost, getBlogPosts } from "@/content/blog";
 import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
-    const blogPosts = await getBlogPosts();
-    const item = blogPosts.find((p) => p.slug === params.slug);
+    const [item, blogPosts] = await Promise.all([
+      getBlogPost({ data: params.slug }),
+      getBlogPosts(),
+    ]);
+
     if (!item) throw notFound();
+
     return { item, blogPosts };
   },
   head: ({ loaderData, params }) =>

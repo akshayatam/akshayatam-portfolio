@@ -3,13 +3,14 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { AdjacentNav, ContentHeader, RelatedContentRow } from "@/components/portfolio/content";
 import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
-import { getProjects } from "@/content/portfolio";
+import { getProject, getProjects } from "@/content/portfolio";
 import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
-    const projects = await getProjects();
-    const item = projects.find((p) => p.slug === params.slug);
+    const [item, projects] = await Promise.all([getProject({ data: params.slug }), getProjects()]);
+
     if (!item) throw notFound();
+
     return { item, projects };
   },
   head: ({ loaderData, params }) =>

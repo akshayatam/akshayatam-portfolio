@@ -14,12 +14,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type {
-  BlogPost,
+  BlogPostSummary,
   ContributionStatus as ContributionStatusType,
   ExternalReference,
-  JournalEntry,
+  JournalEntrySummary,
   OpenSourceContribution as Contribution,
-  Project,
+  ProjectSummary,
 } from "@/content/types";
 import { formatDate } from "@/lib/format-date";
 import { Tag } from "./core";
@@ -30,7 +30,7 @@ export function ProjectCard({
   project,
   priority = false,
 }: {
-  project: Project;
+  project: ProjectSummary;
   priority?: boolean;
 }) {
   const preset = IMAGE_PRESETS.project;
@@ -82,7 +82,7 @@ export function ProjectCard({
     </article>
   );
 }
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post }: { post: BlogPostSummary }) {
   return (
     <article className="border-t border-border py-6 first:border-t-0">
       <Link
@@ -114,46 +114,55 @@ export function BlogCard({ post }: { post: BlogPost }) {
     </article>
   );
 }
-export function JournalItem({ entry }: { entry: JournalEntry }) {
-  const body = entry.content.find((b) => b.type === "paragraph");
+export function JournalItem({ entry }: { entry: JournalEntrySummary }) {
   const text = (
     <div>
       <div className="mb-2 flex items-center gap-2">
         <Tag>{entry.type}</Tag>
+
         {entry.externalPlatform === "Instagram" && (
           <Instagram className="size-4 text-muted-foreground" />
         )}
       </div>
+
       {entry.title && <h2 className="title-item">{entry.title}</h2>}
-      {body?.type === "paragraph" && (
-        <p className="body-default mt-2 text-muted-foreground">{body.text}</p>
+
+      {entry.preview !== null && (
+        <p className="body-default mt-2 text-muted-foreground">{entry.preview}</p>
       )}
+
       {entry.tags && entry.tags.length > 0 && (
         <p className="body-small mt-3 text-muted-foreground">{entry.tags.join(", ")}</p>
       )}
-      {entry.externalUrl && (
-        <a
-          href={entry.externalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-link mt-4"
-        >
-          View on Instagram
-          <ExternalLink />
-        </a>
-      )}
     </div>
   );
+
   return (
     <article className={`journal-entry ${entry.image ? "journal-entry-media" : ""}`}>
       <div className="journal-date">{formatDate(entry.date)}</div>
-      {entry.slug ? (
-        <Link to="/journal/$slug" params={{ slug: entry.slug }} className="journal-entry-link">
-          {text}
-        </Link>
-      ) : (
-        text
-      )}
+
+      <div className="min-w-0">
+        {entry.slug ? (
+          <Link to="/journal/$slug" params={{ slug: entry.slug }} className="journal-entry-link">
+            {text}
+          </Link>
+        ) : (
+          text
+        )}
+
+        {entry.externalUrl && (
+          <a
+            href={entry.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link mt-4"
+          >
+            View on Instagram
+            <ExternalLink aria-hidden="true" />
+          </a>
+        )}
+      </div>
+
       {entry.image && (
         <figure className="journal-thumb">
           <LightboxImage
@@ -162,6 +171,7 @@ export function JournalItem({ entry }: { entry: JournalEntry }) {
             sizes="(max-width: 415px) calc(100vw - 32px), (max-width: 767px) 384px, 224px"
             {...(entry.imageCaption ? { caption: entry.imageCaption } : {})}
           />
+
           {entry.imageCaption && <figcaption>{entry.imageCaption}</figcaption>}
         </figure>
       )}
@@ -280,11 +290,11 @@ export function AdjacentNav({
 type RelatedContentRowProps =
   | {
       kind: "projects";
-      item: Project;
+      item: ProjectSummary;
     }
   | {
       kind: "blog";
-      item: BlogPost;
+      item: BlogPostSummary;
     };
 
 export function RelatedContentRow(props: RelatedContentRowProps) {
