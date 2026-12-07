@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type SubmitEvent } from "react";
-import { Send } from "lucide-react";
+import { useRef, useState, type SubmitEvent } from "react";
+import { Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,11 +37,13 @@ type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 function Contact() {
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Errors>({});
+  const submissionLock = useRef(false);
+  const formDisabled = state === "loading" || state === "success";
 
   const submit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (state === "loading") return;
+    if (submissionLock.current) return;
 
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -53,22 +55,30 @@ function Contact() {
 
     const next: Errors = {};
 
-    if (!name) next.name = "Please enter your name.";
+    if (!name) {
+      next.name = "Please enter your name.";
+    }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       next.email = "Please enter a valid email address.";
+    }
 
-    if (!subject) next.subject = "Please add a subject.";
+    if (!subject) {
+      next.subject = "Please add a subject.";
+    }
 
-    if (message.length < 10) next.message = "Please write at least 10 characters.";
+    if (message.length < 10) {
+      next.message = "Please write at least 10 characters.";
+    }
 
     setErrors(next);
 
-    if (Object.keys(next).length) {
+    if (Object.keys(next).length > 0) {
       setState("idle");
       return;
     }
 
+    submissionLock.current = true;
     setState("loading");
 
     try {
@@ -92,7 +102,10 @@ function Contact() {
 
       form.reset();
       setState("success");
-    } catch {
+    } catch (error: unknown) {
+      console.error("Contact form submission failed:", error);
+
+      submissionLock.current = false;
       setState("error");
     }
   };
@@ -125,35 +138,41 @@ function Contact() {
           onSubmit={(event) => {
             submit(event).catch((error: unknown) => {
               console.error("Contact form submission failed:", error);
+              submissionLock.current = false;
               setState("error");
             });
           }}
           noValidate
-          className="space-y-5"
+          className="space-y-6"
           aria-describedby="form-privacy form-status"
+          aria-busy={state === "loading"}
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Name" name="name" error={errors.name} />
-            <Field label="Email" name="email" type="email" error={errors.email} />
-          </div>
-          <Field label="Subject" name="subject" error={errors.subject} />
-          <div>
-            <Label htmlFor="message">Message</Label>
-            <Textarea
-              id="message"
-              name="message"
-              rows={7}
-              className="mt-2"
-              required
-              aria-invalid={errors.message ? true : undefined}
-              aria-describedby={errors.message ? "message-error" : undefined}
-            />
-            {errors.message && (
-              <p id="message-error" className="mt-2 text-xs text-destructive">
-                {errors.message}
-              </p>
-            )}
-          </div>
+          <fieldset>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Name" name="name" error={errors.name} />
+
+              <Field label="Email" name="email" type="email" error={errors.email} />
+            </div>
+
+            <Field label="Subject" name="subject" error={errors.subject} />
+            <div>
+              <Label htmlFor="message">Message</Label>
+              <Textarea
+                id="message"
+                name="message"
+                rows={7}
+                className="mt-2"
+                required
+                aria-invalid={errors.message ? true : undefined}
+                aria-describedby={errors.message ? "message-error" : undefined}
+              />
+              {errors.message && (
+                <p id="message-error" className="mt-2 text-xs text-destructive">
+                  {errors.message}
+                </p>
+              )}
+            </div>
+          </fieldset>
           <p id="form-privacy" className="text-xs leading-5 text-muted-foreground">
             Your information is processed by Formspree and used to respond to your message. See the{" "}
             <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">
@@ -161,21 +180,65 @@ function Contact() {
             </Link>{" "}
             for more information.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Button type="submit" disabled={state === "loading"}>
-              {state === "loading" ? "Sending…" : "Send message"}
-              <Send />
-            </Button>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="submit"
+                disabled={formDisabled}
+                variant={state === "success" ? "outline" : "default"}
+                className={state === "success" ? "action-success disabled:opacity-100" : undefined}
+              >
+                {state === "loading" ? (
+                  <>
+                    <LoaderCircle
+                      className="animate-spin motion-reduce:animate-none"
+                      aria-hidden="true"
+                    />
+                    Sending…
+                  </>
+                ) : state === "success" ? (
+                  <>
+                    <Check aria-hidden="true" />
+                    Message sent
+                  </>
+                ) : state === "error" ? (
+                  "Try again"
+                ) : (
+                  "Send message"
+                )}
+              </Button>
+
+              {state === "success" && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => {
+                    submissionLock.current = false;
+                    setErrors({});
+                    setState("idle");
+                  }}
+                >
+                  Send another message
+                </Button>
+              )}
+            </div>
+
             <p
               id="form-status"
               aria-live="polite"
-              className={`max-w-sm text-sm ${state === "error" ? "text-destructive" : "text-muted-foreground"}`}
+              className={`body-small max-w-sm ${
+                state === "success"
+                  ? "text-success"
+                  : state === "error"
+                    ? "text-destructive"
+                    : "text-muted-foreground"
+              }`}
             >
               {state === "success" ? (
-                "Thanks for reaching out. I'll get back to you soon."
+                "Your message has been sent. Thank you for getting in touch."
               ) : state === "error" ? (
                 <>
-                  Something went wrong. Please try again or email me directly at{" "}
+                  Could not confirm delivery. Please try again or email me directly at{" "}
                   <a href={`mailto:${site.email}`} className="underline underline-offset-4">
                     {site.email}
                   </a>
