@@ -55,7 +55,7 @@ function Projects() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Archive / 01"
+        eyebrow="ARCHIVE_01"
         title="Projects"
         description="Things I've built, problems I've solved, and ideas I've brought to life along the way."
       />
@@ -66,7 +66,7 @@ function Projects() {
         activeTag={s["tag"]}
         onTag={(tag) => update({ tag, page: 1 })}
       />
-      <div className="grid gap-8 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 pt-8 sm:grid-cols-2">
         {items.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}

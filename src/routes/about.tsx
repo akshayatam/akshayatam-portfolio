@@ -35,19 +35,17 @@ function Timeline({ items }: { items: typeof experience }) {
       {items.map((x) => (
         <article
           key={`${x.company}-${x.position}`}
-          className="grid gap-3 border-t border-border py-7 sm:grid-cols-[12rem_1fr]"
+          className="grid gap-4 border-t border-border py-6 sm:grid-cols-[12rem_minmax(0,1fr)]"
         >
-          <div className="font-mono text-xs text-muted-foreground">
+          <div className="text-caption text-muted-foreground">
             {x.dates}
             <br />
             {x.location}
           </div>
           <div>
-            <h3 className="font-display text-xl font-semibold">{x.position}</h3>
-            <p className="text-sm text-accent-mark">{x.company}</p>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-              {x.description}
-            </p>
+            <h3 className="title-item">{x.position}</h3>
+            <p className="body-small mt-1 font-medium">{x.company}</p>
+            <p className="body-small mt-3 max-w-2xl text-muted-foreground">{x.description}</p>
           </div>
         </article>
       ))}
@@ -60,15 +58,15 @@ function About() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Profile / 05"
+        eyebrow="PROFILE_05"
         title="About"
         description="I'm Akshay, a software and AI engineer who has always been curious about how things work."
       />
       <section className="about-intro">
         <ProfileImage />
-        <div className="max-w-2xl leading-8 text-muted-foreground">
-          <h2 className="mb-5 font-display text-3xl text-foreground">How I work</h2>
-          <div className="space-y-5">
+        <div className="body-default max-w-2xl text-muted-foreground">
+          <h2 className="heading-section mb-6 text-foreground">How I work</h2>
+          <div className="space-y-4">
             <p>
               I believe good engineering starts with asking the right questions. I like breaking
               complicated problems into smaller pieces, understanding the tradeoffs, and building
@@ -120,20 +118,20 @@ function About() {
           </div>
         </TooltipProvider>
       </section>
-      <section className="py-16">
-        <h2 className="mb-7 font-display text-3xl">Experience</h2>
+      <section className="py-12 sm:py-16">
+        <h2 className="heading-section mb-6">Experience</h2>
         <Timeline items={experience} />
       </section>
-      <section className="border-t border-border py-16">
-        <h2 className="mb-7 font-display text-3xl">Education</h2>
+      <section className="py-12 sm:py-16">
+        <h2 className="heading-section mb-6">Education</h2>
         <Timeline items={education} />
       </section>
       <section className="border-t border-border pt-16">
-        <h2 className="mb-2 font-display text-3xl">Open Source Contributions</h2>
+        <h2 className="heading-section mb-2">Open source contributions</h2>
         <p className="mb-8 max-w-2xl text-sm leading-6 text-muted-foreground">
           Selected work contributed to tools and communities beyond my own projects.
         </p>
-        <div className="grid content-start gap-4 md:grid-cols-2">
+        <div className="divide-y-0">
           {openSourceContributions.map((item) => (
             <OpenSourceContribution key={`${item.repository}-${item.title}`} contribution={item} />
           ))}

@@ -244,6 +244,14 @@ and the npm version declared in `package.json`.
 Security audits fail CI when high or critical vulnerabilities
 are detected.
 
+## Design system
+
+The website's typography, color palette, spacing, component
+conventions, and interaction patterns are documented in
+[DESIGN.md](./DESIGN.md).
+
+New pages and components should follow these conventions.
+
 ### Build Configuration
 
 The website uses Vite with explicitly configured plugins for

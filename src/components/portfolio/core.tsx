@@ -142,8 +142,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="site-container grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-        <Link to="/" className="truncate font-display text-lg font-semibold tracking-normal">
-          Akshay Atam<span className="text-accent-mark">.</span>
+        <Link to="/" className="truncate text-lg font-semibold">
+          Akshay Atam
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">
           <NavLinks />
@@ -157,9 +157,7 @@ export function Navbar() {
               </Button>
             </SheetTrigger>
             <SheetContent className="w-full sm:max-w-sm">
-              <SheetTitle className="font-display">
-                Akshay Atam<span className="text-accent-mark">.</span>
-              </SheetTitle>
+              <SheetTitle className="text-lg font-semibold">Akshay Atam</SheetTitle>
               <SheetDescription className="sr-only">Portfolio navigation</SheetDescription>
               <nav aria-label="Mobile navigation" className="mt-12 flex flex-col gap-3">
                 <NavLinks mobile onItemClick={() => setOpen(false)} />
@@ -254,12 +252,12 @@ export function PageIntro({
   description: string;
 }) {
   return (
-    <header className="page-intro">
+    <header className="grid gap-6 py-12 md:grid-cols-2 md:items-end md:py-16">
       <div>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        {eyebrow && <p className="section-identifier mb-4">{eyebrow}</p>}
+        <h1 className="heading-page">{title}</h1>
       </div>
-      <p>{description}</p>
+      <p className="body-default max-w-xl text-muted-foreground">{description}</p>
     </header>
   );
 }
@@ -274,8 +272,8 @@ export function SectionHeading({
   label?: string;
 }) {
   return (
-    <div className="mb-7 flex items-end justify-between gap-4">
-      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <h2 className="heading-section">{title}</h2>
       {link && (
         <Link
           to={link}
@@ -300,12 +298,13 @@ export function Tag({
   onClick?: () => void;
 }) {
   const cls = cn("tag", active && "tag-active");
+
   return onClick ? (
-    <button type="button" onClick={onClick} className={cls}>
+    <button type="button" onClick={onClick} aria-pressed={Boolean(active)} className={cls}>
       {children}
     </button>
   ) : (
-    <span className={cls}>{children}</span>
+    <span className="body-small text-muted-foreground">{children}</span>
   );
 }
 
@@ -348,16 +347,20 @@ export function ArchiveTools({
   return (
     <div className="archive-tools">
       <SearchInput value={search} onChange={onSearch} placeholder="Search entries" />
-      <div className="flex flex-wrap gap-2" aria-label="Filters">
-        <Tag active={!activeTag} onClick={() => onTag("")}>
-          All
-        </Tag>
-        {tags.map((tag) => (
-          <Tag key={tag} active={activeTag === tag} onClick={() => onTag(tag)}>
-            {tag}
+
+      {(tags.length > 0 || activeTag) && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filters">
+          <Tag active={!activeTag} onClick={() => onTag("")}>
+            All
           </Tag>
-        ))}
-      </div>
+
+          {tags.map((tag) => (
+            <Tag key={tag} active={activeTag === tag} onClick={() => onTag(tag)}>
+              {tag}
+            </Tag>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -405,7 +408,7 @@ export function Pagination({
 export function EmptyState() {
   return (
     <div className="border-y border-border py-14 text-center">
-      <p className="font-display text-xl">Nothing matched that search.</p>
+      <p className="title-item">Nothing matched that search.</p>
       <p className="mt-2 text-sm text-muted-foreground">
         Try a broader term or clear the active filter.
       </p>

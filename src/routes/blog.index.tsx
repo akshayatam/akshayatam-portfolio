@@ -53,7 +53,7 @@ function Blog() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Archive / 03"
+        eyebrow="ARCHIVE_03"
         title="Blog"
         description="A deeper look into what I'm building, learning, and figuring out along the way."
       />

@@ -32,7 +32,7 @@ function Privacy() {
         description="How this website handles your information."
       />
 
-      <article className="prose-custom py-12">
+      <article className="prose-custom mx-auto w-full max-w-2xl py-12">
         <h2>Overview</h2>
         <p>
           This is my personal portfolio, where I share my work, projects, and writing. You do not
