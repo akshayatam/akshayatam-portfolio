@@ -400,6 +400,10 @@
 @utility page-transition {
   animation: page-enter 0.2s ease-out both;
 }
+@utility tech-icon-compact {
+  width: 2rem;
+  height: 2rem;
+}
 @utility home-hero {
   display: grid;
   gap: 2rem;
@@ -439,12 +443,14 @@
 }
 @utility about-intro {
   display: grid;
-  gap: 2.5rem;
-  padding-block: 4rem;
+  gap: 2rem;
+  padding-block: 2rem 3rem;
   align-items: start;
+
   @media (min-width: 768px) {
-    grid-template-columns: minmax(13rem, 19rem) 1fr;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: 3rem;
   }
 }
 @utility content-thumbnail {
@@ -576,23 +582,18 @@
   }
 }
 @utility contribution-card {
-  background: var(--background);
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
 }
 @utility contribution-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.25rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  @apply inline-flex items-center gap-2 text-xs font-medium;
+
   & svg {
-    width: 0.75rem;
-    height: 0.75rem;
+    @apply size-3;
   }
 }
 .status-merged,
@@ -602,6 +603,10 @@
 .dark .status-merged,
 .dark .status-approved {
   color: oklch(0.72 0.13 145);
+}
+.dark [data-tech-icon="rust"] svg,
+.dark [data-tech-icon="github"] svg {
+  filter: invert(1);
 }
 .status-open {
   color: oklch(0.5 0.13 145);
@@ -841,5 +846,21 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .tech-ticker {
+    animation: none;
+    transform: none;
+    width: auto;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .tech-ticker > [aria-hidden="true"] {
+    display: none;
+  }
+
+  .tech-ticker > div {
+    margin-inline: 0;
   }
 }

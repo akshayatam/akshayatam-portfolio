@@ -405,16 +405,16 @@ export function OpenSourceContribution({ contribution }: { contribution: Contrib
   return (
     <article className="contribution-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           {contribution.organization && `${contribution.organization} / `}
           {contribution.repository}
           {number && ` · ${number}`}
         </p>
         <span className="text-xs text-muted-foreground">{formatDate(contribution.date)}</span>
       </div>
-      <h3 className="mt-4 font-display text-xl font-semibold">{contribution.title}</h3>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{contribution.description}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <h3 className="title-item mt-3">{contribution.title}</h3>
+      <p className="body-small mt-2 text-muted-foreground">{contribution.description}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-4">
         <Tag>{contribution.type.replace("-", " ")}</Tag>
         <ContributionStatus status={contribution.status} />
       </div>

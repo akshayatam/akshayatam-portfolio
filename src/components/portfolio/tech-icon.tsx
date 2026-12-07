@@ -96,6 +96,7 @@ export function TechIcon({
   return (
     <span
       className={className ?? "tech-icon"}
+      data-tech-icon={icon}
       role="img"
       aria-label={name}
       title={showNativeTooltip ? name : undefined}

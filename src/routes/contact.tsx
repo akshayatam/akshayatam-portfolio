@@ -117,19 +117,19 @@ function Contact() {
         title="Contact"
         description="Have an interesting idea, a project in mind, or just want to say hello? I'd love to hear from you."
       />
-      <div className="grid gap-14 py-16 md:grid-cols-[.8fr_1.2fr]">
+      <div className="grid gap-12 py-8 md:grid-cols-[.8fr_1.2fr] md:py-12">
         <aside>
-          <p className="font-display text-2xl">Let’s start a conversation.</p>
+          <p className="heading-subsection">Get in touch.</p>
           <a
             href={`mailto:${site.email}`}
-            className="mt-4 block text-sm text-accent-mark underline underline-offset-4"
+            className="body-small mt-4 block underline underline-offset-4"
           >
             {site.email}
           </a>
           <div className="mt-6">
             <SocialLinks showLabels />
           </div>
-          <p className="mt-8 max-w-xs text-xs leading-5 text-muted-foreground">
+          <p className="body-small mt-6 max-w-xs text-muted-foreground">
             You can reach me through this form or email me directly. I'll get back to you as soon as
             I can.
           </p>
