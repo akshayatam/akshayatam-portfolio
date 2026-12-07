@@ -89,25 +89,25 @@ function Home() {
       </section>
       <section className="grid border-y border-border py-14 md:grid-cols-[1fr_2fr]">
         <div>
-          <p className="eyebrow">Currently / Recently</p>
-          <h2 className="font-display text-3xl">Work in progress</h2>
+          <p className="section-identifier mb-4">CURRENTLY / RECENTLY</p>
+          <h2 className="heading-section">Work in progress</h2>
         </div>
         <ul className="mt-8 divide-y divide-border md:mt-0">
           <li className="py-4 first:pt-0">
-            <span className="text-xs text-accent-mark">BUILDING</span>
+            <span className="text-caption font-medium text-muted-foreground">Building</span>
             <p className="mt-1">
               AI-powered tools that make information easier to find, understand, and trust.
             </p>
           </li>
           <li className="py-4">
-            <span className="text-xs text-accent-mark">LEARNING</span>
+            <span className="text-caption font-medium text-muted-foreground">Learning</span>
             <p className="mt-1">
               Model inference, systems engineering, and the details that make software faster and
               more reliable.
             </p>
           </li>
           <li className="py-4">
-            <span className="text-xs text-accent-mark">EXPLORING</span>
+            <span className="text-caption font-medium text-muted-foreground">Exploring</span>
             <p className="mt-1">
               Open-source projects, local AI, and ideas that start with a simple question: "What
               if?"

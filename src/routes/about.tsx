@@ -127,7 +127,7 @@ function About() {
         <Timeline items={education} />
       </section>
       <section className="border-t border-border pt-16">
-        <h2 className="mb-2 font-display text-3xl">Open Source Contributions</h2>
+        <h2 className="heading-section mb-2">Open source contributions</h2>
         <p className="mb-8 max-w-2xl text-sm leading-6 text-muted-foreground">
           Selected work contributed to tools and communities beyond my own projects.
         </p>

@@ -116,7 +116,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Navbar />
-      <main key={locationKey} className="page-transition min-h-[calc(100vh-64px-200px)]">
+      <main key={locationKey} className="min-h-[calc(100vh-64px-200px)]">
         <Outlet />
       </main>
       <Footer />

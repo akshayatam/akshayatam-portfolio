@@ -142,8 +142,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="site-container grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-        <Link to="/" className="truncate font-display text-lg font-semibold tracking-normal">
-          Akshay Atam<span className="text-accent-mark">.</span>
+        <Link to="/" className="truncate text-lg font-semibold">
+          Akshay Atam
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">
           <NavLinks />
@@ -157,9 +157,7 @@ export function Navbar() {
               </Button>
             </SheetTrigger>
             <SheetContent className="w-full sm:max-w-sm">
-              <SheetTitle className="font-display">
-                Akshay Atam<span className="text-accent-mark">.</span>
-              </SheetTitle>
+              <SheetTitle className="text-lg font-semibold">Akshay Atam</SheetTitle>
               <SheetDescription className="sr-only">Portfolio navigation</SheetDescription>
               <nav aria-label="Mobile navigation" className="mt-12 flex flex-col gap-3">
                 <NavLinks mobile onItemClick={() => setOpen(false)} />
@@ -410,7 +408,7 @@ export function Pagination({
 export function EmptyState() {
   return (
     <div className="border-y border-border py-14 text-center">
-      <p className="font-display text-xl">Nothing matched that search.</p>
+      <p className="title-item">Nothing matched that search.</p>
       <p className="mt-2 text-sm text-muted-foreground">
         Try a broader term or clear the active filter.
       </p>

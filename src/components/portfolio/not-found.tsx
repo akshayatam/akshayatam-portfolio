@@ -6,11 +6,9 @@ export function NotFoundPage() {
   return (
     <section className="site-container grid min-h-[70vh] place-items-center py-16">
       <div className="max-w-xl text-center">
-        <p className="eyebrow">route_not_found</p>
-        <h1 className="font-display text-7xl font-semibold sm:text-8xl">404</h1>
-        <h2 className="mt-5 font-display text-2xl font-semibold sm:text-3xl">
-          Looks like this page wandered off.
-        </h2>
+        <p className="section-identifier mb-4">ROUTE_NOT_FOUND</p>
+        <h1 className="heading-hero">404</h1>
+        <h2 className="heading-section mt-4">Looks like this page wandered off.</h2>
         <p className="mx-auto mt-3 max-w-md leading-7 text-muted-foreground">
           The page you’re looking for doesn’t exist or may have moved.
         </p>

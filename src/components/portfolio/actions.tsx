@@ -82,7 +82,7 @@ export function CopyEmailButton() {
       {state === "failed" && (
         <a
           href={`mailto:${site.email}`}
-          className="text-sm text-accent-mark underline underline-offset-4"
+          className="body-small text-foreground underline underline-offset-4"
         >
           {site.email}
         </a>
