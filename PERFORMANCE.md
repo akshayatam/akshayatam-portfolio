@@ -335,18 +335,67 @@ The existing Nitro warning regarding `inlineDynamicImports` and `codeSplitting` 
 - Independent page-load measurements do not account for shared asset reuse during navigation.
 - JavaScript transfer reductions do not necessarily imply equivalent total network reductions.
 
-## Post-Deployment Lighthouse Results
+## Optimized Deployment Lighthouse Results
 
-Production Lighthouse benchmarks will be recorded after deployment.
+The optimized Cloudflare branch preview was benchmarked using PageSpeed Insights on December 7, 2026, at 5:21 PM EST.
+
+### Benchmark Environment
+
+| Property                     | Value                                |
+| ---------------------------- | ------------------------------------ |
+| Baseline Lighthouse version  | 13.6.0                               |
+| Optimized Lighthouse version | 13.7.0                               |
+| Browser                      | HeadlessChromium 157.0.8103.78       |
+| Mobile device                | Emulated Moto G Power                |
+| Mobile throttling            | Slow 4G                              |
+| Desktop throttling           | Custom                               |
+| Test target                  | Cloudflare branch preview deployment |
+
+### Lighthouse Scores
+
+| Category         | Mobile before | Mobile after | Desktop before | Desktop after |
+| ---------------- | ------------: | -----------: | -------------: | ------------: |
+| Performance      |            74 |          100 |             87 |           100 |
+| Accessibility    |            95 |          100 |             95 |           100 |
+| Best Practices   |            96 |          100 |             96 |           100 |
+| SEO              |            92 |           61 |             92 |            61 |
+| Agentic Browsing |           2/4 |          2/4 |            2/4 |           2/4 |
+
+### Performance Metrics
 
 | Metric                   | Mobile before | Mobile after | Desktop before | Desktop after |
 | ------------------------ | ------------: | -----------: | -------------: | ------------: |
-| Performance              |            74 |      Pending |             87 |       Pending |
-| First Contentful Paint   |         1.7 s |      Pending |          0.5 s |       Pending |
-| Largest Contentful Paint |        11.9 s |      Pending |          2.5 s |       Pending |
-| Total Blocking Time      |          0 ms |      Pending |           0 ms |       Pending |
-| Cumulative Layout Shift  |         0.001 |      Pending |          0.006 |       Pending |
-| Speed Index              |         2.7 s |      Pending |          1.1 s |       Pending |
+| First Contentful Paint   |         1.7 s |        0.9 s |          0.5 s |         0.2 s |
+| Largest Contentful Paint |        11.9 s |        1.4 s |          2.5 s |         0.4 s |
+| Total Blocking Time      |          0 ms |         0 ms |           0 ms |          0 ms |
+| Cumulative Layout Shift  |         0.001 |            0 |          0.006 |         0.002 |
+| Speed Index              |         2.7 s |        2.3 s |          1.1 s |         0.5 s |
+
+Mobile Largest Contentful Paint decreased by 88.24%, while desktop Largest Contentful Paint decreased by 84.00%.
+
+Both device categories achieved a Lighthouse performance score of 100, exceeding the original performance targets.
+
+### Remaining Performance Opportunities
+
+| Audit                             | Mobile before | Mobile after | Desktop before | Desktop after |
+| --------------------------------- | ------------: | -----------: | -------------: | ------------: |
+| Estimated image delivery savings  |     2,192 KiB |      138 KiB |      2,364 KiB |        38 KiB |
+| Estimated render-blocking savings |        750 ms |       170 ms |         160 ms |         70 ms |
+| Estimated unused JavaScript       |        35 KiB |       37 KiB |         35 KiB |        37 KiB |
+
+Further performance optimization was deferred because both device categories met the established targets.
+
+### Benchmark Qualifications
+
+- The optimized website was tested using a Cloudflare branch preview rather than the primary production domain.
+- The preview reported an indexing restriction, contributing to the lower SEO score.
+- Relative canonical URLs remain an outstanding SEO issue.
+- Automated accessibility scores do not establish full WCAG compliance.
+- The baseline and optimized reports used different Lighthouse minor versions.
+- The results represent individual synthetic Lighthouse runs rather than repeated-run medians.
+- Real-user performance data was unavailable in both reports.
+
+The primary production domain should be benchmarked after the performance branch is merged and deployed.
 
 ## Performance Maintenance
 
