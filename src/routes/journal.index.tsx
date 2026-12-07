@@ -3,6 +3,7 @@ import { ArchiveTools, EmptyState, PageIntro, Pagination } from "@/components/po
 import { JournalItem } from "@/components/portfolio/content";
 import { getJournalEntries } from "@/content/portfolio";
 import { journalTypes } from "@/content/site";
+import { createSeo } from "@/lib/seo";
 type Search = { page: number; q: string; type: string };
 const parse = (s: Record<string, unknown>): Search => ({
   page: Math.max(1, Number(s["page"]) || 1),
@@ -12,24 +13,13 @@ const parse = (s: Record<string, unknown>): Search => ({
 export const Route = createFileRoute("/journal/")({
   loader: () => getJournalEntries(),
   validateSearch: parse,
-  head: () => ({
-    meta: [
-      { title: "Journal — Akshay Atam" },
-      {
-        name: "description",
-        content:
-          "A personal engineering notebook of thoughts, experiments, learning, and life beyond code.",
-      },
-      { property: "og:title", content: "Journal — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "Small notes from work, learning, experiments, and everyday life.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/journal" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Journal — Akshay Atam",
+      description:
+        "Personal notes on engineering, experiments, learning, photography, and everyday life.",
+      path: "/journal",
+    }),
   component: Journal,
 });
 function Journal() {

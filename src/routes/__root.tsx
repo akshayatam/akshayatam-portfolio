@@ -57,18 +57,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
+      },
       { name: "author", content: site.name },
-      { name: "description", content: site.intro },
-      { property: "og:site_name", content: site.name },
-      { property: "og:title", content: site.name },
-      { property: "og:description", content: site.intro },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: site.name },
-      { name: "twitter:description", content: site.intro },
-      { name: "theme-color", content: "#fafafa", media: "(prefers-color-scheme: light)" },
-      { name: "theme-color", content: "#181818", media: "(prefers-color-scheme: dark)" },
+      {
+        name: "theme-color",
+        content: "#fafafa",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        name: "theme-color",
+        content: "#181818",
+        media: "(prefers-color-scheme: dark)",
+      },
     ],
     links: [
       {

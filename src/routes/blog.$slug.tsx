@@ -10,6 +10,8 @@ import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getBlogPost, getBlogPosts } from "@/content/blog";
 import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
+import { createSeo } from "@/lib/seo";
+
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const [item, blogPosts] = await Promise.all([
@@ -23,17 +25,14 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   head: ({ loaderData, params }) =>
     loaderData
-      ? {
-          meta: [
-            { title: loaderData.item.seo.title },
-            { name: "description", content: loaderData.item.seo.description },
-            { property: "og:title", content: loaderData.item.seo.title },
-            { property: "og:description", content: loaderData.item.seo.description },
-            { property: "og:type", content: "article" },
-            { name: "twitter:card", content: "summary_large_image" },
-          ],
-          links: [{ rel: "canonical", href: `/blog/${params.slug}` }],
-        }
+      ? createSeo({
+          title: loaderData.item.seo?.title || `${loaderData.item.title} — Akshay Atam`,
+          description: loaderData.item.seo?.description || loaderData.item.excerpt,
+          path: `/blog/${encodeURIComponent(params.slug)}`,
+          type: "article",
+          image: loaderData.item.seo?.image || loaderData.item.coverImage || null,
+          imageAlt: loaderData.item.coverImageAlt || loaderData.item.title,
+        })
       : {
           meta: [
             { title: "Article not found — Akshay Atam" },

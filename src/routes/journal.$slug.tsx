@@ -5,6 +5,8 @@ import { formatDate } from "@/lib/format-date";
 import { BackLink } from "@/components/portfolio/core";
 import { getJournalEntry } from "@/content/portfolio";
 import { LightboxImage } from "@/components/portfolio/media";
+import { createSeo } from "@/lib/seo";
+
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {
     const item = await getJournalEntry({
@@ -17,24 +19,20 @@ export const Route = createFileRoute("/journal/$slug")({
   },
   head: ({ loaderData, params }) =>
     loaderData
-      ? {
+      ? createSeo({
+          title: `${loaderData.item.title ?? "Journal note"} — Akshay Atam`,
+          description: "A note from Akshay Atam's personal engineering journal.",
+          path: `/journal/${encodeURIComponent(params.slug)}`,
+          type: "article",
+          image: loaderData.item.image ?? null,
+          imageAlt: loaderData.item.imageAlt ?? loaderData.item.title ?? "Journal image",
+        })
+      : {
           meta: [
-            { title: `${loaderData.item.title ?? "Journal note"} — Akshay Atam` },
-            {
-              name: "description",
-              content: "A note from Akshay Atam’s personal engineering journal.",
-            },
-            { property: "og:title", content: loaderData.item.title ?? "Journal note" },
-            {
-              property: "og:description",
-              content: "A note from Akshay Atam’s personal engineering journal.",
-            },
-            { property: "og:type", content: "article" },
-            { name: "twitter:card", content: "summary_large_image" },
+            { title: "Journal entry not found — Akshay Atam" },
+            { name: "robots", content: "noindex" },
           ],
-          links: [{ rel: "canonical", href: `/journal/${params.slug}` }],
-        }
-      : { meta: [{ title: "Journal entry not found" }, { name: "robots", content: "noindex" }] },
+        },
   component: Entry,
 });
 function Entry() {

@@ -5,6 +5,8 @@ import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getProject, getProjects } from "@/content/portfolio";
 import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
+import { createSeo } from "@/lib/seo";
+
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
     const [item, projects] = await Promise.all([getProject({ data: params.slug }), getProjects()]);
@@ -15,17 +17,14 @@ export const Route = createFileRoute("/projects/$slug")({
   },
   head: ({ loaderData, params }) =>
     loaderData
-      ? {
-          meta: [
-            { title: loaderData.item.seo.title },
-            { name: "description", content: loaderData.item.seo.description },
-            { property: "og:title", content: loaderData.item.seo.title },
-            { property: "og:description", content: loaderData.item.seo.description },
-            { property: "og:type", content: "article" },
-            { name: "twitter:card", content: "summary_large_image" },
-          ],
-          links: [{ rel: "canonical", href: `/projects/${params.slug}` }],
-        }
+      ? createSeo({
+          title: loaderData.item.seo?.title || `${loaderData.item.title} — Akshay Atam`,
+          description: loaderData.item.seo?.description || loaderData.item.description,
+          path: `/projects/${encodeURIComponent(params.slug)}`,
+          type: "article",
+          image: loaderData.item.seo?.image || loaderData.item.thumbnail || null,
+          imageAlt: loaderData.item.thumbnailAlt || loaderData.item.title,
+        })
       : {
           meta: [
             { title: "Project not found — Akshay Atam" },

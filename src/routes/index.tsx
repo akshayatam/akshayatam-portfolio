@@ -5,6 +5,7 @@ import { SectionHeading, SocialLinks } from "@/components/portfolio/core";
 import { getLatestBlogPosts } from "@/content/blog";
 import { getFeaturedProjects, getLatestJournalEntries } from "@/content/portfolio";
 import { ProfileImage } from "@/components/portfolio/media";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   loader: async () => {
     const [blogPosts, projects, journalEntries] = await Promise.all([
@@ -15,24 +16,13 @@ export const Route = createFileRoute("/")({
 
     return { blogPosts, projects, journalEntries };
   },
-  head: () => ({
-    meta: [
-      { title: "Akshay Atam — Software & AI Engineer" },
-      {
-        name: "description",
-        content:
-          "Software and AI engineer building thoughtful, reliable products and documenting the process.",
-      },
-      { property: "og:title", content: "Akshay Atam — Software & AI Engineer" },
-      {
-        property: "og:description",
-        content: "Thoughtful software, AI systems, writing, and notes from the work in progress.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Akshay Atam - Software & AI Engineer",
+      description:
+        "Software and AI engineer building reliable systems, developer tools, and machine learning applications.",
+      path: "/",
+    }),
   component: Home,
 });
 function Home() {

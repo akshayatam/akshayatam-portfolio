@@ -2,25 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/portfolio/core";
 import { technologies } from "@/content/site";
 import { TechIcon } from "@/components/portfolio/tech-icon";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/tech-stack")({
-  head: () => ({
-    meta: [
-      { title: "Tech Stack — Akshay Atam" },
-      {
-        name: "description",
-        content:
-          "The focused set of languages, frameworks, AI tools, data systems, and infrastructure Akshay uses.",
-      },
-      { property: "og:title", content: "Tech Stack — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "Tools selected through actual use, not logo collecting.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/tech-stack" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Tech Stack — Akshay Atam",
+      description:
+        "Programming languages, frameworks, AI tools, databases, and infrastructure used by Akshay Atam.",
+      path: "/tech-stack",
+    }),
   component: Stack,
 });
 function Stack() {

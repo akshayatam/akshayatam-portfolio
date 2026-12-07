@@ -7,26 +7,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageIntro, SocialLinks } from "@/components/portfolio/core";
 import { site } from "@/content/site";
+import { createSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Akshay Atam" },
-      {
-        name: "description",
-        content:
-          "Get in touch with Akshay Atam about software engineering, AI systems, product work, or collaboration.",
-      },
-      { property: "og:title", content: "Contact — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "Start a conversation about thoughtful software and AI work.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Contact — Akshay Atam",
+      description:
+        "Contact Akshay Atam about software engineering, AI systems, professional opportunities, and collaboration.",
+      path: "/contact",
+    }),
   component: Contact,
 });
 

@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArchiveTools, EmptyState, PageIntro, Pagination } from "@/components/portfolio/core";
 import { BlogCard } from "@/components/portfolio/content";
 import { getBlogPosts } from "@/content/blog";
+import { createSeo } from "@/lib/seo";
 type Search = { page: number; q: string; tag: string };
 const parse = (s: Record<string, unknown>): Search => ({
   page: Math.max(1, Number(s["page"]) || 1),
@@ -11,24 +12,13 @@ const parse = (s: Record<string, unknown>): Search => ({
 export const Route = createFileRoute("/blog/")({
   loader: () => getBlogPosts(),
   validateSearch: parse,
-  head: () => ({
-    meta: [
-      { title: "Blog — Akshay Atam" },
-      {
-        name: "description",
-        content:
-          "Long-form writing about software engineering, AI systems, architecture, and product craft.",
-      },
-      { property: "og:title", content: "Blog — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "Essays on building reliable software and useful AI systems.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/blog" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Blog — Akshay Atam",
+      description:
+        "Technical articles on software engineering, artificial intelligence, machine learning, and system architecture.",
+      path: "/blog",
+    }),
   component: Blog,
 });
 function Blog() {
