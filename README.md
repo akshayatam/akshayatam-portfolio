@@ -28,6 +28,7 @@ instructions are documented in [PERFORMANCE.md](./PERFORMANCE.md).
 
 - [Design system](./DESIGN.md)
 - [Performance benchmarks](./PERFORMANCE.md)
+- [Accessibility](./ACCESSIBILITY.md)
 
 ## Overview
 
