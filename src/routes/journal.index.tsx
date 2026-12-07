@@ -55,7 +55,7 @@ function Journal() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Notebook / 02"
+        eyebrow="NOTEBOOK_02"
         title="Journal"
         description="Thoughts, experiences, little discoveries, and moments I want to remember."
       />

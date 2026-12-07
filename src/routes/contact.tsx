@@ -100,7 +100,7 @@ function Contact() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Say hello / 06"
+        eyebrow="CONTACT_06"
         title="Contact"
         description="Have an interesting idea, a project in mind, or just want to say hello? I'd love to hear from you."
       />

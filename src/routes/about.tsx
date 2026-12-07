@@ -60,7 +60,7 @@ function About() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Profile / 05"
+        eyebrow="PROFILE_05"
         title="About"
         description="I'm Akshay, a software and AI engineer who has always been curious about how things work."
       />

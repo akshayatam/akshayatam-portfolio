@@ -28,7 +28,7 @@ function Stack() {
   return (
     <div className="site-container pb-20">
       <PageIntro
-        eyebrow="Toolkit / 04"
+        eyebrow="TOOLKIT_04"
         title="Tech Stack"
         description="The languages, frameworks, and tools I use to turn ideas into working software."
       />

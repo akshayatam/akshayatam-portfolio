@@ -254,12 +254,12 @@ export function PageIntro({
   description: string;
 }) {
   return (
-    <header className="page-intro">
+    <header className="grid gap-6 py-12 md:grid-cols-2 md:items-end md:py-16">
       <div>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        {eyebrow && <p className="section-identifier mb-4">{eyebrow}</p>}
+        <h1 className="heading-page">{title}</h1>
       </div>
-      <p>{description}</p>
+      <p className="body-default max-w-xl text-muted-foreground">{description}</p>
     </header>
   );
 }
@@ -274,8 +274,8 @@ export function SectionHeading({
   label?: string;
 }) {
   return (
-    <div className="mb-7 flex items-end justify-between gap-4">
-      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <h2 className="heading-section">{title}</h2>
       {link && (
         <Link
           to={link}
