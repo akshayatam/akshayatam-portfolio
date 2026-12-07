@@ -1,5 +1,7 @@
 export const SITE_URL = "https://akshayatam.dev";
 export const SITE_NAME = "Akshay Atam";
+export const DEFAULT_OG_IMAGE = "/og-image.png";
+export const DEFAULT_OG_IMAGE_ALT = "Akshay Atam, Software and AI Engineer — akshayatam.dev";
 
 type SeoOptions = {
   title: string;
@@ -36,7 +38,8 @@ export function createSeo({
   imageAlt,
 }: SeoOptions) {
   const url = canonicalUrl(path);
-  const imageUrl = image ? absoluteUrl(image) : null;
+  const imageUrl = absoluteUrl(image || DEFAULT_OG_IMAGE);
+  const resolvedImageAlt = imageAlt || (image ? title : DEFAULT_OG_IMAGE_ALT);
 
   return {
     meta: [
@@ -48,26 +51,14 @@ export function createSeo({
       { property: "og:description", content: description },
       { property: "og:type", content: type },
       { property: "og:url", content: url },
+      { property: "og:image", content: imageUrl },
+      { property: "og:image:alt", content: resolvedImageAlt },
 
-      {
-        name: "twitter:card",
-        content: imageUrl ? "summary_large_image" : "summary",
-      },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-
-      ...(imageUrl
-        ? [
-            { property: "og:image", content: imageUrl },
-            { name: "twitter:image", content: imageUrl },
-            ...(imageAlt
-              ? [
-                  { property: "og:image:alt", content: imageAlt },
-                  { name: "twitter:image:alt", content: imageAlt },
-                ]
-              : []),
-          ]
-        : []),
+      { name: "twitter:image", content: imageUrl },
+      { name: "twitter:image:alt", content: resolvedImageAlt },
     ],
     links: [{ rel: "canonical", href: url }],
   };

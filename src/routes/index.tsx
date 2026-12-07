@@ -6,6 +6,8 @@ import { getLatestBlogPosts } from "@/content/blog";
 import { getFeaturedProjects, getLatestJournalEntries } from "@/content/portfolio";
 import { ProfileImage } from "@/components/portfolio/media";
 import { createSeo } from "@/lib/seo";
+import { jsonLd, websiteSchema } from "@/lib/structured-data";
+
 export const Route = createFileRoute("/")({
   loader: async () => {
     const [blogPosts, projects, journalEntries] = await Promise.all([
@@ -16,13 +18,15 @@ export const Route = createFileRoute("/")({
 
     return { blogPosts, projects, journalEntries };
   },
-  head: () =>
-    createSeo({
+  head: () => ({
+    ...createSeo({
       title: "Akshay Atam - Software & AI Engineer",
       description:
         "Software and AI engineer building reliable systems, developer tools, and machine learning applications.",
       path: "/",
     }),
+    scripts: [jsonLd(websiteSchema)],
+  }),
   component: Home,
 });
 function Home() {

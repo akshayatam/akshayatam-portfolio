@@ -8,16 +8,20 @@ import { TechIcon } from "@/components/portfolio/tech-icon";
 import { education, experience, technologies } from "@/content/site";
 import { getContributions } from "@/content/portfolio";
 import { createSeo } from "@/lib/seo";
+import { jsonLd, profileSchema } from "@/lib/structured-data";
+
 export const Route = createFileRoute("/about")({
   loader: () => getContributions(),
-  head: () =>
-    createSeo({
+  head: () => ({
+    ...createSeo({
       title: "About - Akshay Atam",
       description:
         "Professional experience, education, and open-source contributions of Akshay Atam, a software and AI engineer.",
       path: "/about",
       type: "profile",
     }),
+    scripts: [jsonLd(profileSchema)],
+  }),
   component: About,
 });
 function Timeline({ items }: { items: typeof experience }) {
