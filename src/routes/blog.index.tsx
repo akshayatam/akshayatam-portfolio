@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { ArchiveTools, EmptyState, PageIntro, Pagination } from "@/components/portfolio/core";
 import { BlogCard } from "@/components/portfolio/content";
 import { getBlogPosts } from "@/content/blog";
@@ -19,6 +19,15 @@ export const Route = createFileRoute("/blog/")({
         "Technical articles on software engineering, artificial intelligence, machine learning, and system architecture.",
       path: "/blog",
     }),
+  search: {
+    middlewares: [
+      stripSearchParams({
+        page: 1,
+        q: "",
+        tag: "",
+      }),
+    ],
+  },
   component: Blog,
 });
 function Blog() {

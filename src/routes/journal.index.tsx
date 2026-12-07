@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { ArchiveTools, EmptyState, PageIntro, Pagination } from "@/components/portfolio/core";
 import { JournalItem } from "@/components/portfolio/content";
 import { getJournalEntries } from "@/content/portfolio";
@@ -20,6 +20,15 @@ export const Route = createFileRoute("/journal/")({
         "Personal notes on engineering, experiments, learning, photography, and everyday life.",
       path: "/journal",
     }),
+  search: {
+    middlewares: [
+      stripSearchParams({
+        page: 1,
+        q: "",
+        type: "",
+      }),
+    ],
+  },
   component: Journal,
 });
 function Journal() {

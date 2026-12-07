@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { ArchiveTools, EmptyState, PageIntro, Pagination } from "@/components/portfolio/core";
 import { ProjectCard } from "@/components/portfolio/content";
 import { getProjects } from "@/content/portfolio";
@@ -19,6 +19,15 @@ export const Route = createFileRoute("/projects/")({
         "Software engineering, machine learning, open-source, and systems engineering projects by Akshay Atam.",
       path: "/projects",
     }),
+  search: {
+    middlewares: [
+      stripSearchParams({
+        page: 1,
+        q: "",
+        tag: "",
+      }),
+    ],
+  },
   component: Projects,
 });
 function Projects() {
