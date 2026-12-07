@@ -147,7 +147,7 @@ function Contact() {
           aria-describedby="form-privacy form-status"
           aria-busy={state === "loading"}
         >
-          <fieldset>
+          <fieldset disabled={formDisabled} className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name" name="name" error={errors.name} />
 
