@@ -3,7 +3,6 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,7 +12,7 @@ import { Footer, Navbar, ThemeScript } from "@/components/portfolio/core";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { NotFoundPage } from "@/components/portfolio/not-found";
 import { site } from "@/content/site";
-
+import manropeFont from "@/assets/fonts/manrope-latin-variable.woff2?url";
 import appCss from "../styles.css?url";
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
@@ -76,6 +75,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "preload",
+        href: manropeFont,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
@@ -92,12 +98,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <ThemeScript />
       </head>
       <body>
@@ -111,12 +111,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const locationKey = useRouterState({ select: (state) => state.location.href });
 
   return (
     <QueryClientProvider client={queryClient}>
       <Navbar />
-      <main key={locationKey} className="min-h-[calc(100vh-64px-200px)]">
+      <main className="min-h-[calc(100vh-64px-200px)]">
         <Outlet />
       </main>
       <Footer />

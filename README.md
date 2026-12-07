@@ -19,6 +19,16 @@ A collection of my work, projects, technical writing, and things I'm learning al
 
 ---
 
+## Performance
+
+Performance benchmarks, optimization decisions, and reproduction
+instructions are documented in [PERFORMANCE.md](./PERFORMANCE.md).
+
+## Documentation
+
+- [Design system](./DESIGN.md)
+- [Performance benchmarks](./PERFORMANCE.md)
+
 ## Overview
 
 My personal website serves as a portfolio and a space to document my work, technical experiments, and interests in software engineering and artificial intelligence.

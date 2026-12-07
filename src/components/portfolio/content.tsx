@@ -14,26 +14,26 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type {
-  BlogPost,
-  ContentBlock,
+  BlogPostSummary,
   ContributionStatus as ContributionStatusType,
   ExternalReference,
-  JournalEntry,
+  JournalEntrySummary,
   OpenSourceContribution as Contribution,
-  Project,
+  ProjectSummary,
 } from "@/content/types";
 import { formatDate } from "@/lib/format-date";
 import { Tag } from "./core";
-import { CodeBlock } from "./code-block";
 import { ContentThumbnail, LightboxImage } from "./media";
+import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 
 export function ProjectCard({
   project,
   priority = false,
 }: {
-  project: Project;
+  project: ProjectSummary;
   priority?: boolean;
 }) {
+  const preset = IMAGE_PRESETS.project;
   return (
     <article className="project-card group">
       {project.thumbnail && (
@@ -45,14 +45,19 @@ export function ProjectCard({
           className="block overflow-hidden bg-muted"
         >
           <img
-            src={project.thumbnail}
+            src={sanityImage(project.thumbnail, {
+              width: preset.fallback,
+              quality: preset.quality,
+            })}
+            srcSet={sanityImageSrcSet(project.thumbnail, preset.widths, preset.quality)}
+            sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1183px) calc((100vw - 64px) / 2), 560px"
             alt={project.thumbnailAlt ?? ""}
             width={960}
             height={600}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
-            {...(priority ? { fetchPriority: "high" as const } : {})}
-            className="aspect-8/5 w-full object-cover"
+            fetchPriority={priority ? "high" : "auto"}
+            className="aspect-[8/5] w-full object-cover"
           />
         </Link>
       )}
@@ -77,7 +82,7 @@ export function ProjectCard({
     </article>
   );
 }
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post }: { post: BlogPostSummary }) {
   return (
     <article className="border-t border-border py-6 first:border-t-0">
       <Link
@@ -109,112 +114,71 @@ export function BlogCard({ post }: { post: BlogPost }) {
     </article>
   );
 }
-export function JournalItem({ entry }: { entry: JournalEntry }) {
-  const body = entry.content.find((b) => b.type === "paragraph");
+export function JournalItem({ entry }: { entry: JournalEntrySummary }) {
   const text = (
     <div>
       <div className="mb-2 flex items-center gap-2">
         <Tag>{entry.type}</Tag>
+
         {entry.externalPlatform === "Instagram" && (
           <Instagram className="size-4 text-muted-foreground" />
         )}
       </div>
+
       {entry.title && <h2 className="title-item">{entry.title}</h2>}
-      {body?.type === "paragraph" && (
-        <p className="body-default mt-2 text-muted-foreground">{body.text}</p>
+
+      {entry.preview !== null && (
+        <p className="body-default mt-2 text-muted-foreground">{entry.preview}</p>
       )}
+
       {entry.tags && entry.tags.length > 0 && (
         <p className="body-small mt-3 text-muted-foreground">{entry.tags.join(", ")}</p>
       )}
-      {entry.externalUrl && (
-        <a
-          href={entry.externalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-link mt-4"
-        >
-          View on Instagram
-          <ExternalLink />
-        </a>
-      )}
     </div>
   );
+
   return (
     <article className={`journal-entry ${entry.image ? "journal-entry-media" : ""}`}>
       <div className="journal-date">{formatDate(entry.date)}</div>
-      {entry.slug ? (
-        <Link to="/journal/$slug" params={{ slug: entry.slug }} className="journal-entry-link">
-          {text}
-        </Link>
-      ) : (
-        text
-      )}
+
+      <div className="min-w-0">
+        {entry.slug ? (
+          <Link to="/journal/$slug" params={{ slug: entry.slug }} className="journal-entry-link">
+            {text}
+          </Link>
+        ) : (
+          text
+        )}
+
+        {entry.externalUrl && (
+          <a
+            href={entry.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link mt-4"
+          >
+            View on Instagram
+            <ExternalLink aria-hidden="true" />
+          </a>
+        )}
+      </div>
+
       {entry.image && (
         <figure className="journal-thumb">
           <LightboxImage
             src={entry.image}
             alt={entry.imageAlt ?? entry.title ?? "Journal image"}
+            sizes="(max-width: 415px) calc(100vw - 32px), (max-width: 767px) 384px, 224px"
             {...(entry.imageCaption ? { caption: entry.imageCaption } : {})}
           />
+
           {entry.imageCaption && <figcaption>{entry.imageCaption}</figcaption>}
         </figure>
       )}
     </article>
   );
 }
-export function RichContent({ blocks }: { blocks: ContentBlock[] }) {
-  return (
-    <div className="prose-custom">
-      {blocks.map((b, i) => {
-        switch (b.type) {
-          case "heading":
-            return b.level === 3 ? <h3 key={i}>{b.text}</h3> : <h2 key={i}>{b.text}</h2>;
-          case "paragraph":
-            return <p key={i}>{b.text}</p>;
-          case "list":
-            return (
-              <ul key={i}>
-                {b.items.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            );
-          case "quote":
-            return <blockquote key={i}>{b.text}</blockquote>;
-          case "code":
-            return (
-              <CodeBlock key={i} code={b.code} {...(b.language ? { language: b.language } : {})} />
-            );
-          case "image":
-            return <LightboxImage key={i} src={b.src} alt={b.alt} />;
-          case "table":
-            return (
-              <div key={i} className="overflow-x-auto">
-                <table>
-                  <thead>
-                    <tr>
-                      {b.headers.map((h) => (
-                        <th key={h}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {b.rows.map((r, j) => (
-                      <tr key={j}>
-                        {r.map((c, k) => (
-                          <td key={k}>{c}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-        }
-      })}
-    </div>
-  );
-}
+
 export function ContentHeader({
   title,
   description,
@@ -326,11 +290,11 @@ export function AdjacentNav({
 type RelatedContentRowProps =
   | {
       kind: "projects";
-      item: Project;
+      item: ProjectSummary;
     }
   | {
       kind: "blog";
-      item: BlogPost;
+      item: BlogPostSummary;
     };
 
 export function RelatedContentRow(props: RelatedContentRowProps) {
@@ -346,7 +310,24 @@ export function RelatedContentRow(props: RelatedContentRowProps) {
   const content = (
     <>
       {image && (
-        <img src={image} alt="" loading="lazy" decoding="async" className="related-thumbnail" />
+        <img
+          src={sanityImage(image, {
+            width: IMAGE_PRESETS.related.fallback,
+            quality: IMAGE_PRESETS.related.quality,
+          })}
+          srcSet={sanityImageSrcSet(
+            image,
+            IMAGE_PRESETS.related.widths,
+            IMAGE_PRESETS.related.quality,
+          )}
+          sizes="(max-width: 639px) 96px, 128px"
+          alt=""
+          width={256}
+          height={165}
+          loading="lazy"
+          decoding="async"
+          className="related-thumbnail"
+        />
       )}
 
       <div className="min-w-0 flex-1">

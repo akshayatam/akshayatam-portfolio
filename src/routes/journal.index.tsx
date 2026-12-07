@@ -34,24 +34,25 @@ export const Route = createFileRoute("/journal/")({
 });
 function Journal() {
   const journalEntries = Route.useLoaderData();
-  const s = Route.useSearch(),
-    navigate = useNavigate({ from: "/journal/" });
+  const s = Route.useSearch();
+  const navigate = useNavigate({ from: "/journal/" });
+
   const filtered = journalEntries.filter(
-      (e) =>
-        (!s["type"] || e.type === s["type"]) &&
-        `${e.title ?? ""} ${e.content.map((b) => ("text" in b ? b.text : "")).join(" ")}`
-          .toLowerCase()
-          .includes(s["q"].toLowerCase()),
-    ),
-    size = 5,
-    total = Math.max(1, Math.ceil(filtered.length / size)),
-    page = Math.min(s["page"], total),
-    items = filtered.slice((page - 1) * size, page * size),
-    update = (x: Partial<Search>): void => {
-      navigate({ search: (p) => ({ ...p, ...x }) }).catch((error: unknown) => {
-        console.error("Archive navigation failed:", error);
-      });
-    };
+    (e) =>
+      (!s["type"] || e.type === s["type"]) &&
+      `${e.title ?? ""} ${e.searchText}`.toLowerCase().includes(s["q"].toLowerCase()),
+  );
+
+  const size = 5;
+  const total = Math.max(1, Math.ceil(filtered.length / size));
+  const page = Math.min(s["page"], total);
+  const items = filtered.slice((page - 1) * size, page * size);
+
+  const update = (x: Partial<Search>): void => {
+    navigate({ search: (p) => ({ ...p, ...x }) }).catch((error: unknown) => {
+      console.error("Archive navigation failed:", error);
+    });
+  };
   return (
     <div className="site-container pb-20">
       <PageIntro

@@ -48,10 +48,12 @@ export function CodeBlock({
     [],
   );
   const html = useMemo(() => {
+    if (!hljs.getLanguage(language)) {
+      return null;
+    }
+
     try {
-      return hljs.getLanguage(language)
-        ? hljs.highlight(code, { language }).value
-        : hljs.highlightAuto(code).value;
+      return hljs.highlight(code, { language }).value;
     } catch {
       return null;
     }

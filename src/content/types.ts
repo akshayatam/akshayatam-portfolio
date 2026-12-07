@@ -79,3 +79,33 @@ export interface OpenSourceContribution {
   pullRequestNumber?: number;
   issueNumber?: number;
 }
+export type ProjectSummary = Pick<
+  Project,
+  | "title"
+  | "slug"
+  | "description"
+  | "thumbnail"
+  | "thumbnailAlt"
+  | "tags"
+  | "date"
+  | "featured"
+  | "status"
+>;
+
+export type BlogPostSummary = Pick<
+  BlogPost,
+  | "title"
+  | "slug"
+  | "excerpt"
+  | "coverImage"
+  | "coverImageAlt"
+  | "tags"
+  | "publishedAt"
+  | "readingTime"
+  | "featured"
+>;
+
+export type JournalEntrySummary = Omit<JournalEntry, "content"> & {
+  preview: string | null;
+  searchText: string;
+};

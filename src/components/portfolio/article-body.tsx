@@ -2,7 +2,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ContentBlock } from "@/content/types";
 import { CodeBlock } from "./code-block";
-import { RichContent } from "./content";
+import { RichContent } from "./rich-content";
 
 export function ArticleBody({
   markdown,
