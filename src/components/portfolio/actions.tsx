@@ -5,13 +5,39 @@ import { site } from "@/content/site";
 import { copyText } from "@/lib/copy-text";
 
 export function ResumeButton() {
+  const [started, setStarted] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const handleDownload = () => {
+    setStarted(true);
+
+    if (timer.current) clearTimeout(timer.current);
+
+    timer.current = setTimeout(() => {
+      setStarted(false);
+    }, 2400);
+  };
+
   return (
-    <Button variant="outline" asChild>
-      <a href="/resume.pdf" download="Akshay-Atam-Resume.pdf">
-        <Download />
-        Download Resume
-      </a>
-    </Button>
+    <>
+      <Button variant="outline" asChild className={`min-w-40 ${started ? "action-success" : ""}`}>
+        <a href="/resume.pdf" download="Akshay-Atam-Resume.pdf" onClick={handleDownload}>
+          {started ? <Check /> : <Download />}
+          {started ? "Download started" : "Download resume"}
+        </a>
+      </Button>
+
+      <span aria-live="polite" className="sr-only">
+        {started ? "Resume download started" : ""}
+      </span>
+    </>
   );
 }
 
@@ -30,7 +56,7 @@ export function CopyEmailButton() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setState("idle"), 2400);
   };
-  const label = state === "copied" ? "Copied!" : state === "failed" ? "Copy failed" : "Copy Email";
+  const label = state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy email";
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button
@@ -41,7 +67,7 @@ export function CopyEmailButton() {
             setState("failed");
           });
         }}
-        className={state === "copied" ? "copy-success" : undefined}
+        className={`min-w-32 ${state === "copied" ? "action-success" : ""}`}
       >
         {state === "copied" ? <Check /> : <Clipboard />}
         {label}
@@ -67,7 +93,7 @@ export function CopyEmailButton() {
 
 export function AboutActions() {
   return (
-    <div className="mt-7 flex flex-wrap items-center gap-3">
+    <div className="mt-6 flex flex-wrap items-center gap-3">
       <ResumeButton />
       <CopyEmailButton />
     </div>
