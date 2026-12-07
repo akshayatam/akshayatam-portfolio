@@ -29,10 +29,13 @@ import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-imag
 export function ProjectCard({
   project,
   priority = false,
+  headingLevel = 3,
 }: {
   project: ProjectSummary;
   priority?: boolean;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const preset = IMAGE_PRESETS.project;
   return (
     <article className="project-card group">
@@ -67,11 +70,11 @@ export function ProjectCard({
           <span>{project.status}</span>
         </div>
 
-        <h3 className="title-item mt-3">
+        <Heading className="title-item mt-3">
           <Link to="/projects/$slug" params={{ slug: project.slug }} className="hover:underline">
             {project.title}
           </Link>
-        </h3>
+        </Heading>
 
         <p className="body-small mt-2 text-muted-foreground">{project.description}</p>
 
@@ -82,7 +85,14 @@ export function ProjectCard({
     </article>
   );
 }
-export function BlogCard({ post }: { post: BlogPostSummary }) {
+export function BlogCard({
+  post,
+  headingLevel = 3,
+}: {
+  post: BlogPostSummary;
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="border-t border-border py-6 first:border-t-0">
       <Link
@@ -102,7 +112,7 @@ export function BlogCard({ post }: { post: BlogPostSummary }) {
             <span>{post.readingTime} min read</span>
           </div>
 
-          <h3 className="title-item group-hover:underline">{post.title}</h3>
+          <Heading className="title-item group-hover:underline">{post.title}</Heading>
 
           <p className="body-small mt-2 text-muted-foreground">{post.excerpt}</p>
 

@@ -68,7 +68,7 @@ function Projects() {
       />
       <div className="grid gap-8 pt-8 sm:grid-cols-2">
         {items.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+          <ProjectCard key={p.slug} project={p} headingLevel={2} />
         ))}
       </div>
       {!items.length && <EmptyState />}
