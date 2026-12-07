@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Check,
   Circle,
@@ -50,7 +52,7 @@ export function ProjectCard({
             loading={priority ? "eager" : "lazy"}
             decoding="async"
             {...(priority ? { fetchPriority: "high" as const } : {})}
-            className="aspect-[8/5] w-full object-cover transition duration-500 group-hover:scale-[1.015] dark:brightness-75 dark:contrast-110"
+            className="aspect-8/5 w-full object-cover"
           />
         </Link>
       )}
@@ -236,17 +238,19 @@ export function ContentHeader({
   liveUrl?: string | undefined;
 }) {
   return (
-    <header className="content-header">
-      <p className="eyebrow">{meta}</p>
-      <h1>{title}</h1>
-      <div className="mt-5 flex flex-wrap gap-2">
-        {tags.map((t) => (
-          <Tag key={t}>{t}</Tag>
-        ))}
-      </div>
-      <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">{description}</p>
+    <header className="py-8 sm:py-12">
+      <p className="text-caption text-muted-foreground">{meta}</p>
+
+      <h1 className="heading-article mt-4">{title}</h1>
+
+      {tags.length > 0 && (
+        <p className="body-small mt-4 text-muted-foreground">{tags.join(", ")}</p>
+      )}
+
+      <p className="body-lead mt-6 text-muted-foreground">{description}</p>
+
       {(githubUrl || liveUrl) && (
-        <div className="mt-7 flex gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           {githubUrl && (
             <Button variant="outline" asChild>
               <a href={githubUrl} target="_blank" rel="noopener noreferrer">
@@ -255,6 +259,7 @@ export function ContentHeader({
               </a>
             </Button>
           )}
+
           {liveUrl && (
             <Button asChild>
               <a href={liveUrl} target="_blank" rel="noopener noreferrer">
@@ -277,34 +282,108 @@ export function AdjacentNav({
   next?: { title: string; slug: string } | undefined;
   kind: "projects" | "blog";
 }) {
-  const item = (x: { title: string; slug: string }, side: "Previous" | "Next") =>
-    kind === "projects" ? (
-      <Link
-        to="/projects/$slug"
-        params={{ slug: x.slug }}
-        className={`bg-background p-5 hover:bg-muted ${side === "Next" ? "text-right" : ""}`}
-      >
-        <span className="text-xs text-muted-foreground">{side}</span>
-        <p className="mt-1 font-display font-semibold">{x.title}</p>
+  if (!prev && !next) return null;
+
+  const item = (entry: { title: string; slug: string }, side: "Previous" | "Next") => {
+    const isNext = side === "Next";
+    const Icon = isNext ? ArrowRight : ArrowLeft;
+
+    const content = (
+      <>
+        <span
+          className={`text-caption flex items-center gap-2 text-muted-foreground ${
+            isNext ? "justify-end" : ""
+          }`}
+        >
+          {!isNext && <Icon className="size-3" />}
+          {side}
+          {kind === "projects" ? " project" : " article"}
+          {isNext && <Icon className="size-3" />}
+        </span>
+
+        <span className="text-control mt-2 block group-hover:underline">{entry.title}</span>
+      </>
+    );
+
+    const className = `group block min-w-0 ${isNext ? "text-right" : ""}`;
+
+    return kind === "projects" ? (
+      <Link to="/projects/$slug" params={{ slug: entry.slug }} className={className}>
+        {content}
       </Link>
     ) : (
-      <Link
-        to="/blog/$slug"
-        params={{ slug: x.slug }}
-        className={`bg-background p-5 hover:bg-muted ${side === "Next" ? "text-right" : ""}`}
-      >
-        <span className="text-xs text-muted-foreground">{side}</span>
-        <p className="mt-1 font-display font-semibold">{x.title}</p>
+      <Link to="/blog/$slug" params={{ slug: entry.slug }} className={className}>
+        {content}
       </Link>
     );
+  };
+
   return (
     <nav
-      className="mt-16 grid gap-px bg-border border border-border sm:grid-cols-2"
       aria-label="More content"
+      className={`mt-12 grid gap-8 border-t border-border py-6 ${
+        prev && next ? "sm:grid-cols-2" : ""
+      }`}
     >
-      {prev ? item(prev, "Previous") : <div className="bg-background" />}
-      {next ? item(next, "Next") : <div className="bg-background" />}
+      {prev && item(prev, "Previous")}
+      {next && item(next, "Next")}
     </nav>
+  );
+}
+type RelatedContentRowProps =
+  | {
+      kind: "projects";
+      item: Project;
+    }
+  | {
+      kind: "blog";
+      item: BlogPost;
+    };
+
+export function RelatedContentRow(props: RelatedContentRowProps) {
+  const { kind, item } = props;
+
+  const image = props.kind === "projects" ? props.item.thumbnail : props.item.coverImage;
+
+  const date =
+    props.kind === "projects" ? formatDate(props.item.date) : formatDate(props.item.publishedAt);
+
+  const description = props.kind === "projects" ? props.item.description : props.item.excerpt;
+
+  const content = (
+    <>
+      {image && (
+        <img src={image} alt="" loading="lazy" decoding="async" className="related-thumbnail" />
+      )}
+
+      <div className="min-w-0 flex-1">
+        <p className="text-caption text-muted-foreground">{date}</p>
+
+        <h3 className="body-default mt-1 font-semibold group-hover:underline">{item.title}</h3>
+
+        <p className="body-small mt-2 text-muted-foreground">{description}</p>
+
+        {item.tags.length > 0 && (
+          <p className="body-small mt-2 text-muted-foreground">{item.tags.join(", ")}</p>
+        )}
+      </div>
+    </>
+  );
+
+  const className = "group flex items-start gap-4 py-4";
+
+  return (
+    <article>
+      {kind === "projects" ? (
+        <Link to="/projects/$slug" params={{ slug: item.slug }} className={className}>
+          {content}
+        </Link>
+      ) : (
+        <Link to="/blog/$slug" params={{ slug: item.slug }} className={className}>
+          {content}
+        </Link>
+      )}
+    </article>
   );
 }
 const statusMeta: Record<ContributionStatusType, { label: string; icon: typeof Check }> = {
@@ -367,8 +446,8 @@ export function ExternalReferences({ items }: { items: ExternalReference[] }) {
   if (!items.length) return null;
   return (
     <section className="references-section" aria-labelledby="references-heading">
-      <h2 id="references-heading" className="font-display text-3xl font-semibold">
-        Research &amp; References
+      <h2 id="references-heading" className="heading-section">
+        Research &amp; references
       </h2>
       <div className="mt-6 grid gap-3">
         {items.map((item) => {

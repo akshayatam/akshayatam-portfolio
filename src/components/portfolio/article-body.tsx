@@ -14,7 +14,7 @@ export function ArticleBody({
   if (!markdown?.trim()) return <RichContent blocks={blocks} />;
 
   return (
-    <div className="prose-custom [&_a]:underline [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1">
+    <div className="prose-custom [&_a]:underline [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1">
       <Markdown
         skipHtml
         remarkPlugins={[remarkGfm]}

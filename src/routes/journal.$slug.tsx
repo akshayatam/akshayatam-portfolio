@@ -35,29 +35,38 @@ export const Route = createFileRoute("/journal/$slug")({
 });
 function Entry() {
   const { item } = Route.useLoaderData();
+
   return (
-    <article className="site-container pb-20">
-      <div className="pt-10">
-        <BackLink to="/journal" label="Journal" />
-      </div>
-      <ContentHeader
-        title={item.title ?? "Journal note"}
-        description="A note from the ongoing process of building and learning."
-        tags={item.tags ?? [item.type]}
-        meta={`${formatDate(item.date)} · ${item.type}`}
-      />
-      {item.image && (
-        <figure className="journal-detail-image">
-          <LightboxImage
-            src={item.image}
-            alt={item.imageAlt ?? item.title ?? "Journal image"}
-            {...(item.imageCaption ? { caption: item.imageCaption } : {})}
-          />
-          {item.imageCaption && <figcaption>{item.imageCaption}</figcaption>}
-        </figure>
-      )}
-      <div className="border-t border-border py-12">
-        <RichContent blocks={item.content} />
+    <article className="site-container">
+      <div className="article-layout">
+        <div className="pt-8">
+          <BackLink to="/journal" label="Journal" />
+        </div>
+
+        <ContentHeader
+          title={item.title ?? "Journal note"}
+          description="A note from the ongoing process of building and learning."
+          tags={item.tags ?? [item.type]}
+          meta={`${formatDate(item.date)} · ${item.type}`}
+        />
+
+        {item.image && (
+          <figure>
+            <LightboxImage
+              src={item.image}
+              alt={item.imageAlt ?? item.title ?? "Journal image"}
+              {...(item.imageCaption ? { caption: item.imageCaption } : {})}
+            />
+
+            {item.imageCaption && (
+              <figcaption className="article-caption">{item.imageCaption}</figcaption>
+            )}
+          </figure>
+        )}
+
+        <div className="mt-8 sm:mt-12">
+          <RichContent blocks={item.content} />
+        </div>
       </div>
     </article>
   );

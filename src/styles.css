@@ -268,42 +268,46 @@
   }
 }
 @utility prose-custom {
-  max-width: 46rem;
+  max-width: 100%;
   margin-inline: auto;
+  font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.85;
+  line-height: 1.75;
   color: var(--foreground);
+
   & h2 {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    line-height: 1.15;
-    font-weight: 600;
-    margin: 3.5rem 0 1rem;
+    @apply heading-section;
+    margin: 3rem 0 1rem;
   }
+
   & h3 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin: 2.5rem 0 1rem;
+    @apply heading-subsection;
+    margin: 2rem 0 1rem;
   }
+
   & p {
-    margin-block: 1.2rem;
+    margin-block: 1rem;
   }
+
   & ul {
-    margin: 1.2rem 0;
+    margin-block: 1rem;
     padding-left: 1.5rem;
     list-style: disc;
   }
+
   & li {
-    margin: 0.45rem 0;
+    margin-block: 0.5rem;
   }
+
   & blockquote {
-    margin: 2rem 0;
-    border-left: 2px solid var(--accent-mark);
-    padding: 0.5rem 0 0.5rem 1.5rem;
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-style: italic;
+    margin-block: 2rem;
+    padding-block: 0.5rem;
+    padding-inline: 1.5rem;
+    border-left: 2px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-style: normal;
     color: var(--muted-foreground);
   }
   & table {
@@ -686,6 +690,81 @@
     margin-top: 0.25rem;
     color: var(--muted-foreground);
   }
+}
+/* Typography system */
+
+@utility heading-hero {
+  @apply font-sans text-4xl font-semibold sm:text-5xl lg:text-6xl;
+  text-wrap: balance;
+}
+
+@utility heading-page {
+  @apply font-sans text-4xl font-semibold sm:text-5xl;
+  text-wrap: balance;
+}
+
+@utility heading-article {
+  @apply font-sans text-3xl font-semibold sm:text-4xl;
+  text-wrap: balance;
+}
+
+@utility heading-section {
+  @apply font-sans text-2xl font-semibold sm:text-3xl;
+}
+
+@utility heading-subsection {
+  @apply font-sans text-2xl font-semibold;
+}
+
+@utility title-item {
+  @apply font-sans text-xl font-semibold;
+}
+
+@utility body-lead {
+  @apply font-sans text-lg font-normal;
+  text-wrap: pretty;
+}
+
+@utility body-default {
+  @apply font-sans text-base font-normal;
+}
+
+@utility body-small {
+  @apply font-sans text-sm font-normal;
+}
+
+@utility text-caption {
+  @apply font-sans text-xs font-normal;
+}
+
+@utility text-control {
+  @apply font-sans text-sm font-medium;
+}
+
+@utility section-identifier {
+  @apply font-mono text-xs font-normal text-muted-foreground;
+  letter-spacing: 0.05em;
+}
+/* Article layout */
+
+@utility reading-column {
+  @apply mx-auto w-full min-w-0 max-w-2xl;
+}
+
+@utility article-layout {
+  @apply mx-auto w-full min-w-0 max-w-2xl pb-16;
+}
+
+@utility article-cover-image {
+  @apply block h-auto w-full rounded-sm;
+}
+
+@utility article-caption {
+  @apply mt-3 text-sm text-muted-foreground;
+}
+
+@utility related-thumbnail {
+  @apply block aspect-[14/9] w-24 shrink-0 rounded-sm object-contain sm:w-32;
 }
 @media (max-width: 479px) {
   .page-intro {

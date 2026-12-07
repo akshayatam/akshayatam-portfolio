@@ -1,6 +1,6 @@
 import { ArticleBody } from "@/components/portfolio/article-body";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { AdjacentNav, ContentHeader, ProjectCard } from "@/components/portfolio/content";
+import { AdjacentNav, ContentHeader, RelatedContentRow } from "@/components/portfolio/content";
 import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getProjects } from "@/content/portfolio";
@@ -33,52 +33,71 @@ export const Route = createFileRoute("/projects/$slug")({
   component: ProjectDetail,
 });
 function ProjectDetail() {
-  const { item, projects } = Route.useLoaderData(),
-    index = projects.findIndex((p) => p.slug === item.slug),
-    related = projects
-      .filter((p) => p.slug !== item.slug && p.tags.some((t) => item.tags.includes(t)))
-      .slice(0, 2);
+  const { item, projects } = Route.useLoaderData();
+
+  const index = projects.findIndex((p) => p.slug === item.slug);
+
+  const prev = projects[index - 1];
+  const next = projects[index + 1];
+
+  const related = projects
+    .filter(
+      (p) =>
+        p.slug !== item.slug &&
+        p.slug !== prev?.slug &&
+        p.slug !== next?.slug &&
+        p.tags.some((t) => item.tags.includes(t)),
+    )
+    .slice(0, 2);
+
   return (
-    <article className="site-container pb-20">
-      <div className="pt-10">
-        <BackLink to="/projects" label="All projects" />
+    <article className="site-container">
+      <div className="article-layout">
+        <div className="pt-8">
+          <BackLink to="/projects" label="All projects" />
+        </div>
+
+        <ContentHeader
+          title={item.title}
+          description={item.description}
+          tags={item.tags}
+          meta={`${formatDate(item.date)} · ${item.status}`}
+          githubUrl={item.githubUrl}
+          liveUrl={item.liveUrl}
+        />
+
+        {item.thumbnail && (
+          <figure>
+            <img
+              src={item.thumbnail}
+              alt={item.thumbnailAlt ?? `Cover image for ${item.title}`}
+              className="article-cover-image"
+            />
+
+            {item.imageCaption?.trim() && (
+              <figcaption className="article-caption">{item.imageCaption}</figcaption>
+            )}
+          </figure>
+        )}
+
+        <div className="mt-8 sm:mt-12">
+          <ArticleBody markdown={item.markdown} blocks={item.content} />
+        </div>
+
+        <AdjacentNav kind="projects" prev={prev} next={next} />
+
+        {related.length > 0 && (
+          <section className="mt-8 border-t border-border pt-8">
+            <SectionHeading title="Related projects" />
+
+            <div className="divide-y divide-border">
+              {related.map((p) => (
+                <RelatedContentRow key={p.slug} kind="projects" item={p} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
-      <ContentHeader
-        title={item.title}
-        description={item.description}
-        tags={item.tags}
-        meta={`${formatDate(item.date)} · ${item.status}`}
-        githubUrl={item.githubUrl}
-        liveUrl={item.liveUrl}
-      />
-      {item.thumbnail && (
-        <figure>
-          <img
-            src={item.thumbnail}
-            alt={item.thumbnailAlt ?? `Cover image for ${item.title}`}
-            className="h-auto w-full dark:brightness-75"
-          />
-          {item.imageCaption?.trim() && (
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-              {item.imageCaption}
-            </figcaption>
-          )}
-        </figure>
-      )}
-      <div className="py-12">
-        <ArticleBody markdown={item.markdown} blocks={item.content} />
-        <AdjacentNav kind="projects" prev={projects[index - 1]} next={projects[index + 1]} />
-      </div>
-      {related.length > 0 && (
-        <section className="border-t border-border pt-12">
-          <SectionHeading title="Related projects" />
-          <div className="grid gap-8 sm:grid-cols-2">
-            {related.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </div>
-        </section>
-      )}
     </article>
   );
 }
