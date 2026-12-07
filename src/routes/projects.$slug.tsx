@@ -4,6 +4,7 @@ import { AdjacentNav, ContentHeader, RelatedContentRow } from "@/components/port
 import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getProjects } from "@/content/portfolio";
+import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
     const projects = await getProjects();
@@ -69,8 +70,19 @@ function ProjectDetail() {
         {item.thumbnail && (
           <figure>
             <img
-              src={item.thumbnail}
-              alt={item.thumbnailAlt ?? `Cover image for ${item.title}`}
+              src={sanityImage(item.thumbnail, {
+                width: IMAGE_PRESETS.article.fallback,
+                quality: IMAGE_PRESETS.article.quality,
+              })}
+              srcSet={sanityImageSrcSet(
+                item.thumbnail,
+                IMAGE_PRESETS.article.widths,
+                IMAGE_PRESETS.article.quality,
+              )}
+              sizes="(max-width: 703px) calc(100vw - 32px), 672px"
+              alt={item.thumbnailAlt ?? ""}
+              loading="eager"
+              decoding="async"
               className="article-cover-image"
             />
 

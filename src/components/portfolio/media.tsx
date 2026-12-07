@@ -10,6 +10,7 @@ import profile320 from "@/assets/profile-akshay-atam-320.webp";
 import profile640 from "@/assets/profile-akshay-atam-640.webp";
 import profile960 from "@/assets/profile-akshay-atam-960.webp";
 import { cn } from "@/lib/utils";
+import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 
 export function ProfileImage({
   className,
@@ -44,16 +45,25 @@ export function ContentThumbnail({
   className,
   width = 1400,
   height = 900,
+  sizes = "(max-width: 639px) calc(100vw - 32px), 160px",
 }: {
   src: string;
   alt: string;
   className?: string;
   width?: number;
   height?: number;
+  sizes?: string;
 }) {
+  const preset = IMAGE_PRESETS.thumbnail;
+
   return (
     <img
-      src={src}
+      src={sanityImage(src, {
+        width: preset.fallback,
+        quality: preset.quality,
+      })}
+      srcSet={sanityImageSrcSet(src, preset.widths, preset.quality)}
+      sizes={sizes}
       alt={alt}
       width={width}
       height={height}
@@ -78,11 +88,24 @@ export function ImageLightbox({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
+
       <DialogContent className="lightbox-content">
         <DialogTitle className="sr-only">Enlarged image</DialogTitle>
         <DialogDescription className="sr-only">{alt}</DialogDescription>
+
         <figure>
-          <img src={src} alt={alt} width={1600} height={1200} className="lightbox-image" />
+          <img
+            src={sanityImage(src, {
+              width: IMAGE_PRESETS.lightbox.width,
+              quality: IMAGE_PRESETS.lightbox.quality,
+            })}
+            alt={alt}
+            width={1600}
+            height={1200}
+            decoding="async"
+            className="lightbox-image"
+          />
+
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       </DialogContent>
@@ -95,12 +118,16 @@ export function LightboxImage({
   alt,
   caption,
   className,
+  sizes = "(max-width: 703px) calc(100vw - 32px), 672px",
 }: {
   src: string;
   alt: string;
   caption?: string | undefined;
   className?: string | undefined;
+  sizes?: string;
 }) {
+  const preset = IMAGE_PRESETS.article;
+
   return (
     <ImageLightbox src={src} alt={alt} caption={caption}>
       <button
@@ -108,7 +135,20 @@ export function LightboxImage({
         className={cn("lightbox-trigger", className)}
         aria-label={`Enlarge image: ${alt}`}
       >
-        <ContentThumbnail src={src} alt={alt} className="lightbox-thumbnail" />
+        <img
+          src={sanityImage(src, {
+            width: preset.fallback,
+            quality: preset.quality,
+          })}
+          srcSet={sanityImageSrcSet(src, preset.widths, preset.quality)}
+          sizes={sizes}
+          alt={alt}
+          width={1400}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="content-thumbnail lightbox-thumbnail"
+        />
       </button>
     </ImageLightbox>
   );

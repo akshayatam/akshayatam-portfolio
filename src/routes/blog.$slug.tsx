@@ -9,6 +9,7 @@ import {
 import { formatDate } from "@/lib/format-date";
 import { BackLink, SectionHeading } from "@/components/portfolio/core";
 import { getBlogPosts } from "@/content/blog";
+import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const blogPosts = await getBlogPosts();
@@ -71,7 +72,22 @@ function Post() {
 
         {item.coverImage && (
           <figure>
-            <img src={item.coverImage} alt={item.coverImageAlt} className="article-cover-image" />
+            <img
+              src={sanityImage(item.coverImage, {
+                width: IMAGE_PRESETS.article.fallback,
+                quality: IMAGE_PRESETS.article.quality,
+              })}
+              srcSet={sanityImageSrcSet(
+                item.coverImage,
+                IMAGE_PRESETS.article.widths,
+                IMAGE_PRESETS.article.quality,
+              )}
+              sizes="(max-width: 703px) calc(100vw - 32px), 672px"
+              alt={item.coverImageAlt}
+              loading="eager"
+              decoding="async"
+              className="article-cover-image"
+            />
 
             {item.imageCaption?.trim() && (
               <figcaption className="article-caption">{item.imageCaption}</figcaption>

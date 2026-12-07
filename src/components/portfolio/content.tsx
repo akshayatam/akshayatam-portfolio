@@ -26,6 +26,7 @@ import { formatDate } from "@/lib/format-date";
 import { Tag } from "./core";
 import { CodeBlock } from "./code-block";
 import { ContentThumbnail, LightboxImage } from "./media";
+import { IMAGE_PRESETS, sanityImage, sanityImageSrcSet } from "@/lib/sanity-image";
 
 export function ProjectCard({
   project,
@@ -34,6 +35,7 @@ export function ProjectCard({
   project: Project;
   priority?: boolean;
 }) {
+  const preset = IMAGE_PRESETS.project;
   return (
     <article className="project-card group">
       {project.thumbnail && (
@@ -45,14 +47,19 @@ export function ProjectCard({
           className="block overflow-hidden bg-muted"
         >
           <img
-            src={project.thumbnail}
+            src={sanityImage(project.thumbnail, {
+              width: preset.fallback,
+              quality: preset.quality,
+            })}
+            srcSet={sanityImageSrcSet(project.thumbnail, preset.widths, preset.quality)}
+            sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1183px) calc((100vw - 64px) / 2), 560px"
             alt={project.thumbnailAlt ?? ""}
             width={960}
             height={600}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
-            {...(priority ? { fetchPriority: "high" as const } : {})}
-            className="aspect-8/5 w-full object-cover"
+            fetchPriority={priority ? "high" : "auto"}
+            className="aspect-[8/5] w-full object-cover"
           />
         </Link>
       )}
@@ -154,6 +161,7 @@ export function JournalItem({ entry }: { entry: JournalEntry }) {
           <LightboxImage
             src={entry.image}
             alt={entry.imageAlt ?? entry.title ?? "Journal image"}
+            sizes="(max-width: 415px) calc(100vw - 32px), (max-width: 767px) 384px, 224px"
             {...(entry.imageCaption ? { caption: entry.imageCaption } : {})}
           />
           {entry.imageCaption && <figcaption>{entry.imageCaption}</figcaption>}
@@ -346,7 +354,24 @@ export function RelatedContentRow(props: RelatedContentRowProps) {
   const content = (
     <>
       {image && (
-        <img src={image} alt="" loading="lazy" decoding="async" className="related-thumbnail" />
+        <img
+          src={sanityImage(image, {
+            width: IMAGE_PRESETS.related.fallback,
+            quality: IMAGE_PRESETS.related.quality,
+          })}
+          srcSet={sanityImageSrcSet(
+            image,
+            IMAGE_PRESETS.related.widths,
+            IMAGE_PRESETS.related.quality,
+          )}
+          sizes="(max-width: 639px) 96px, 128px"
+          alt=""
+          width={256}
+          height={165}
+          loading="lazy"
+          decoding="async"
+          className="related-thumbnail"
+        />
       )}
 
       <div className="min-w-0 flex-1">

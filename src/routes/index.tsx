@@ -82,8 +82,8 @@ function Home() {
         <div className="grid gap-8 sm:grid-cols-2">
           {projects
             .filter((p) => p.featured)
-            .map((p, i) => (
-              <ProjectCard key={p.slug} project={p} priority={i === 0} />
+            .map((p) => (
+              <ProjectCard key={p.slug} project={p} />
             ))}
         </div>
       </section>
