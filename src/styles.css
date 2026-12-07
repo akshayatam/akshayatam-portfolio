@@ -524,9 +524,11 @@
   align-items: center;
   justify-content: center;
 
-  & svg {
+  & img {
+    display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
   }
 }
 @utility contribution-card {
@@ -559,8 +561,8 @@
 }
 
 /* Dark-mode technology icon adjustments */
-.dark [data-tech-icon="rust"] svg,
-.dark [data-tech-icon="github"] svg {
+.dark [data-tech-icon="rust"] img,
+.dark [data-tech-icon="github"] img {
   filter: invert(1);
 }
 @utility code-block {
