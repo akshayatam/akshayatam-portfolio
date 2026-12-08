@@ -1,6 +1,18 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
+import { setResponseHeader } from "@tanstack/react-start/server";
 
 import { renderErrorPage } from "./lib/error-page";
+import { createNonce, createContentSecurityPolicy } from "./lib/content-security-policy";
+
+const cspMiddleware = createMiddleware().server(({ next }) => {
+  const nonce = createNonce();
+
+  setResponseHeader("Content-Security-Policy", createContentSecurityPolicy(nonce));
+
+  return next({
+    context: { nonce },
+  });
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -9,7 +21,9 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
     if (error != null && typeof error === "object" && "statusCode" in error) {
       throw error;
     }
+
     console.error(error);
+
     return new Response(renderErrorPage(), {
       status: 500,
       headers: { "content-type": "text/html; charset=utf-8" },
@@ -25,5 +39,5 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [cspMiddleware, errorMiddleware, csrfMiddleware],
 }));

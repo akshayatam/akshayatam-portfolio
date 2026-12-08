@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState, useRouter } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -35,8 +35,11 @@ const nav = [
 ] as const;
 
 export function ThemeScript() {
+  const nonce = useRouter().options.ssr?.nonce;
+
   return (
     <script
+      nonce={nonce}
       dangerouslySetInnerHTML={{
         __html: `try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))}catch(e){}`,
       }}
