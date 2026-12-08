@@ -19,6 +19,9 @@ export default defineConfig(
       "**/coverage/**",
       "**/routeTree.gen.ts",
       "studio/**",
+      "**/playwright-report/**",
+      "**/test-results/**",
+      "**/playwright/.cache/**",
     ],
   },
   {
@@ -83,6 +86,12 @@ export default defineConfig(
       // TanStack Start route modules export route objects and
       // contain locally defined React components.
       "react-refresh/only-export-components": "off",
+    },
+  },
+  {
+    files: ["tests/**/*.ts", "tests/**/*.tsx", "vitest.config.ts", "playwright.config.ts"],
+    languageOptions: {
+      globals: globals.node,
     },
   },
   eslintConfigPrettier,
