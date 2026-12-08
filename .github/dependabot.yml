@@ -1,0 +1,64 @@
+version: 2
+
+updates:
+  # Website dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      website-production:
+        dependency-type: "production"
+        update-types:
+          - "patch"
+          - "minor"
+      website-development:
+        dependency-type: "development"
+        update-types:
+          - "patch"
+          - "minor"
+
+  # Sanity Studio dependencies
+  - package-ecosystem: "npm"
+    directory: "/studio"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(studio-deps)"
+    groups:
+      studio-production:
+        dependency-type: "production"
+        update-types:
+          - "patch"
+          - "minor"
+      studio-development:
+        dependency-type: "development"
+        update-types:
+          - "patch"
+          - "minor"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
+          - "minor"
