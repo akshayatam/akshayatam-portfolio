@@ -1,7 +1,8 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { ArchiveTools, EmptyState, PageIntro, Pagination } from "@/components/portfolio/core";
 import { ProjectCard } from "@/components/portfolio/content";
 import { getProjects } from "@/content/portfolio";
+import { createSeo } from "@/lib/seo";
 type Search = { page: number; q: string; tag: string };
 const parse = (s: Record<string, unknown>): Search => ({
   page: Math.max(1, Number(s["page"]) || 1),
@@ -11,24 +12,22 @@ const parse = (s: Record<string, unknown>): Search => ({
 export const Route = createFileRoute("/projects/")({
   loader: () => getProjects(),
   validateSearch: parse,
-  head: () => ({
-    meta: [
-      { title: "Projects — Akshay Atam" },
-      {
-        name: "description",
-        content:
-          "Selected software, AI, open-source, and systems engineering projects by Akshay Atam.",
-      },
-      { property: "og:title", content: "Projects — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "A growing archive of software and AI engineering work.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+  head: () =>
+    createSeo({
+      title: "Projects — Akshay Atam",
+      description:
+        "Software engineering, machine learning, open-source, and systems engineering projects by Akshay Atam.",
+      path: "/projects",
+    }),
+  search: {
+    middlewares: [
+      stripSearchParams({
+        page: 1,
+        q: "",
+        tag: "",
+      }),
     ],
-    links: [{ rel: "canonical", href: "/projects" }],
-  }),
+  },
   component: Projects,
 });
 function Projects() {

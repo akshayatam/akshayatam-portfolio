@@ -17,6 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TechStackRouteImport } from './routes/tech-stack'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -65,6 +66,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TechStackRoute = TechStackRouteImport.update({
   id: '/tech-stack',
   path: '/tech-stack',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/journal': typeof JournalRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tech-stack': typeof TechStackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tech-stack': typeof TechStackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/journal': typeof JournalRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tech-stack': typeof TechStackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/privacy'
     | '/projects'
+    | '/sitemap.xml'
     | '/tech-stack'
     | '/blog/$slug'
     | '/journal/$slug'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/privacy'
+    | '/sitemap.xml'
     | '/tech-stack'
     | '/blog/$slug'
     | '/journal/$slug'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/privacy'
     | '/projects'
+    | '/sitemap.xml'
     | '/tech-stack'
     | '/blog/$slug'
     | '/journal/$slug'
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   JournalRoute: typeof JournalRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TechStackRoute: typeof TechStackRoute
 }
 
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tech-stack': {
@@ -371,6 +391,7 @@ const rootRouteChildren: RootRouteChildren = {
   JournalRoute: JournalRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TechStackRoute: TechStackRoute,
 }
 export const routeTree = rootRouteImport

@@ -29,6 +29,21 @@ instructions are documented in [PERFORMANCE.md](./PERFORMANCE.md).
 - [Design system](./DESIGN.md)
 - [Performance benchmarks](./PERFORMANCE.md)
 - [Accessibility](./ACCESSIBILITY.md)
+- [SEO and discoverability](./SEO.md)
+
+## Discoverability
+
+The website provides the following public resources for
+search engines, crawlers, and AI agents:
+
+| Resource                                          | Description                                      |
+| ------------------------------------------------- | ------------------------------------------------ |
+| [robots.txt](https://akshayatam.dev/robots.txt)   | Crawler instructions                             |
+| [sitemap.xml](https://akshayatam.dev/sitemap.xml) | Dynamic sitemap generated from published content |
+| [llms.txt](https://akshayatam.dev/llms.txt)       | Curated website index for AI agents              |
+
+SEO configuration and validation procedures are documented
+in [SEO.md](./SEO.md).
 
 ## Overview
 

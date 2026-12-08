@@ -1,25 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/portfolio/core";
 import { site } from "@/content/site";
+import { createSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy — Akshay Atam" },
-      {
-        name: "description",
-        content: "A concise privacy notice for the Akshay Atam portfolio website.",
-      },
-      { property: "og:title", content: "Privacy — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "Privacy information for the Akshay Atam portfolio website.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: "/privacy" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Privacy — Akshay Atam",
+      description:
+        "Privacy notice explaining how the Akshay Atam portfolio website handles visitor information.",
+      path: "/privacy",
+    }),
   component: Privacy,
 });
 

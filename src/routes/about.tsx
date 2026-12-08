@@ -7,25 +7,20 @@ import { ProfileImage } from "@/components/portfolio/media";
 import { TechIcon } from "@/components/portfolio/tech-icon";
 import { education, experience, technologies } from "@/content/site";
 import { getContributions } from "@/content/portfolio";
+import { createSeo } from "@/lib/seo";
+import { jsonLd, profileSchema } from "@/lib/structured-data";
+
 export const Route = createFileRoute("/about")({
   loader: () => getContributions(),
   head: () => ({
-    meta: [
-      { title: "About — Akshay Atam" },
-      {
-        name: "description",
-        content:
-          "About Akshay Atam, a software and AI engineer interested in reliable systems, useful tools, and thoughtful products.",
-      },
-      { property: "og:title", content: "About — Akshay Atam" },
-      {
-        property: "og:description",
-        content: "Software engineer, AI builder, and constant learner.",
-      },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
+    ...createSeo({
+      title: "About - Akshay Atam",
+      description:
+        "Professional experience, education, and open-source contributions of Akshay Atam, a software and AI engineer.",
+      path: "/about",
+      type: "profile",
+    }),
+    scripts: [jsonLd(profileSchema)],
   }),
   component: About,
 });
