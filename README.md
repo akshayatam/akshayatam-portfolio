@@ -4,6 +4,14 @@
 
 **My personal corner of the internet.**
 
+<p align="center">
+  <img
+    src="./public/images/github-banner.webp"
+    alt="Preview of my personal portfolio website"
+    width="100%"
+  />
+</p>
+
 A collection of my work, projects, technical writing, and things I'm learning along the way.
 
 [![Website](https://img.shields.io/badge/Website-Live-2ea44f?style=flat-square)](https://akshayatam.dev)
